@@ -1744,6 +1744,15 @@
     "limitations": "Pilot preprint whose authors declare an affiliation with a company that has a commercial interest in merchant assessment; the scanner is available only on request, and the readiness weights have not been validated against purchase outcomes."
   },
   {
+    "title": "What AI Agents Buy Online: Evidence from Retail Orders and Crypto Payments",
+    "url": "https://works.hcommons.org/records/y8ky8-4w749",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Agentic commerce and payments",
+    "whyItMatters": "Separates assistant referrals, in-chat checkout and browser-agent orders in a panel of 31,686,372 retail orders. Of 25,313 orders linked to an assistant, 24,011 followed referrals and six used a browser-agent route that requires buyer approval. This distinction helps interpret checkout telemetry.",
+    "limitations": "Author preprint based on one retail panel. Individual consent logs were unavailable, and the six identified browser-agent orders do not measure how often agents purchase autonomously across retailers."
+  },
+  {
     "title": "What You Approve Is What Executes: Consent Integrity for Black-Box LLM Agents",
     "url": "https://arxiv.org/abs/2606.02668",
     "sourceType": "paper",
