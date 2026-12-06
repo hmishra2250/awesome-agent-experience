@@ -2005,6 +2005,15 @@
     "limitations": "Preprint on synthetic tasks, with code and logs available only on request from the authors."
   },
   {
+    "title": "Giky API Visual Planner: catalogue estimates before generation",
+    "url": "https://github.com/shisan12323/giky-api-visual-planner",
+    "sourceType": "repository",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Provides an inspectable example of a media workflow that keeps the proposed inputs and catalogue estimate available for user approval before a billed generation request. The same catalogue can support a repeatable local preflight with synthetic inputs.",
+    "limitations": "Vendor-maintained reference instructions for one service. The example checks the public catalogue and does not establish that a host enforces approval, that media is generated, or that the estimate matches a later bill."
+  },
+  {
     "title": "Exposed by Design: A Dynamic Security Assessment of Internet-Facing MCP Servers at Scale",
     "url": "https://arxiv.org/abs/2608.00150",
     "sourceType": "paper",
