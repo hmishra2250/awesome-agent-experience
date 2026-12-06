@@ -43,7 +43,7 @@ Vendor guides and scanners are included when they carry concrete, checkable guid
 - [Agent experience framing](#agent-experience-framing) (11)
 - [Discovery and agent-readable web](#discovery-and-agent-readable-web) (36)
 - [Documentation for agents](#documentation-for-agents) (23)
-- [Tool use, tool descriptions and MCP](#tool-use-tool-descriptions-and-mcp) (52)
+- [Tool use, tool descriptions and MCP](#tool-use-tool-descriptions-and-mcp) (53)
 - [Context, memory and handoffs](#context-memory-and-handoffs) (8)
 - [Protocols and machine-readable surfaces](#protocols-and-machine-readable-surfaces) (15)
 - [Agent identity and authorization](#agent-identity-and-authorization) (26)
@@ -51,7 +51,7 @@ Vendor guides and scanners are included when they carry concrete, checkable guid
 - [Human control, approval and recovery](#human-control-approval-and-recovery) (29)
 - [Security for agent-facing surfaces](#security-for-agent-facing-surfaces) (33)
 - [Observability and traces](#observability-and-traces) (4)
-- [Evaluation](#evaluation) (43)
+- [Evaluation](#evaluation) (44)
 - [Readiness instruments](#readiness-instruments) (9)
 - [GEO and AI search (adjacent)](#geo-and-ai-search-adjacent) (10)
 - [Related lists](#related-lists) (10)
@@ -182,6 +182,7 @@ Vendor guides and scanners are included when they carry concrete, checkable guid
 - [Tool Preferences in Agentic LLMs are Unreliable](<https://aclanthology.org/2025.emnlp-main.1060/>) (paper, 2025): Peer-reviewed evidence that editing a tool description, without changing what the tool does, can sharply shift how often models choose it over equivalent alternatives, tested across 17 models. It shows description wording is both a lever for providers and a reliability and fairness problem for registries and agent builders. _Limit: Measures selection between competing tools in controlled pairings rather than end-to-end task success._
 - [Don't Adapt Small Language Models for Tools; Adapt Tool Schemas to the Models](<https://aclanthology.org/2026.acl-long.948/>) (paper, 2026): Identifies schema misalignment, where small models invent plausible tool names that the schema does not contain, and proposes a training-free renaming method (PA-Tool) that picks names the model is already familiar with. It is peer-reviewed support for treating tool and parameter naming as part of the interface design. _Limit: Evaluated on MetaTool and RoTBench with small models; it does not establish the effect on large hosted models._
 - [Terminal Agents Suffice for Enterprise Automation](<https://arxiv.org/abs/2604.00073>) (paper, 2026): Compares a coding agent that has only a terminal and filesystem and calls platform APIs directly with MCP tool-augmented agents and GUI web agents on real enterprise systems. API providers get peer-reviewed evidence that a clean programmatic API with good documentation can serve as the agent surface without a bespoke tool layer. _Limit: Results depend on the enterprise platforms and backbone models chosen, and the comparison reflects how the authors built each alternative architecture._
+- [Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction](<https://arxiv.org/abs/2601.12762>) (paper, 2026): Introduces ToolMaster, which learns tool trialing and execution through environment interaction with supervised fine-tuning followed by GRPO, connecting tool exploration and self-correction to how an agent learns to use exposed capabilities. _Limit: A tool-learning preprint; its training paradigm does not by itself specify production permission, recovery or tool-interface contracts._
 
 ### Model Context Protocol
 
@@ -375,6 +376,7 @@ Vendor guides and scanners are included when they carry concrete, checkable guid
 - [Constructing Challenging Browser-Use Tasks by Controlled Environment Interventions (BreakingWeb)](<https://arxiv.org/abs/2609.35814>) (benchmark, 2026): Runs each task twice, once unmodified and once under a reproducible change to content, server state, network responses or rendering, scores on backend state and compares agents with human participants. Its finding that most agent failures are runs reported as complete when the required change never happened supports giving users and agents explicit, checkable confirmation of state changes. _Limit: Preprint on seven self-hosted sites; the interventions are designed perturbations rather than a sample of real production faults._
 - [SusBench: An Online Benchmark for Evaluating Dark Pattern Susceptibility of Computer-Use Agents](<https://arxiv.org/abs/2510.11035>) (benchmark, 2025): Injects nine dark-pattern types into real consumer websites and compares computer-use agents with human participants, finding that preselection, trick wording and hidden information catch both groups. It gives interface designers a concrete list of patterns that mislead agents acting for users. _Limit: Five agents tested at one point in time, and the patterns are researcher-injected rather than observed in the wild, although participants rated them realistic._
 - [SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks](<https://arxiv.org/abs/2602.12670>) (benchmark, 2026): Pairs every task with matched no-skill and curated-skill conditions and deterministic verifiers, so the effect of packaging procedural knowledge as an Agent Skill can be measured per model and harness rather than assumed. The current version also compares focused skills with larger bundles, which bears directly on how skill authors scope a package. _Limit: Preprint whose task inventory and headline figures changed across four versions; the tasks are expertise-heavy and may not represent the product-usage skills vendors ship._
+- [Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution](<https://arxiv.org/abs/2610.17816>) (paper, 2026): Introduces EC2-Bench, 128 executable digital-workspace tasks including 100 with privacy annotations, jointly measuring task performance, cloud cost and privacy exposure to evaluate the trade-offs of cloud participation throughout an agent workflow. _Limit: A benchmark and analysis of the evaluated edge-cloud configurations, rather than a guarantee of privacy or task performance in a production workflow._
 
 ### Evaluation tooling
 

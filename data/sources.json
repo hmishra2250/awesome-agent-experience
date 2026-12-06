@@ -1030,6 +1030,16 @@
     "limitations": "Results depend on the enterprise platforms and backbone models chosen, and the comparison reflects how the authors built each alternative architecture."
   },
   {
+    "title": "Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction",
+    "url": "https://arxiv.org/abs/2601.12762",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Research on tool use and selection",
+    "whyItMatters": "Introduces ToolMaster, which learns tool trialing and execution through environment interaction with supervised fine-tuning followed by GRPO, connecting tool exploration and self-correction to how an agent learns to use exposed capabilities.",
+    "limitations": "A tool-learning preprint; its training paradigm does not by itself specify production permission, recovery or tool-interface contracts."
+  },
+  {
     "title": "Model Context Protocol architecture overview",
     "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
     "sourceType": "specification",
@@ -2536,6 +2546,16 @@
     "subsection": "Benchmarks",
     "whyItMatters": "Pairs every task with matched no-skill and curated-skill conditions and deterministic verifiers, so the effect of packaging procedural knowledge as an Agent Skill can be measured per model and harness rather than assumed. The current version also compares focused skills with larger bundles, which bears directly on how skill authors scope a package.",
     "limitations": "Preprint whose task inventory and headline figures changed across four versions; the tasks are expertise-heavy and may not represent the product-usage skills vendors ship."
+  },
+  {
+    "title": "Empowering Edge Agents: A Systematic Analysis of Edge-Cloud Collaboration in LLM Agent Execution",
+    "url": "https://arxiv.org/abs/2610.17816",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Introduces EC2-Bench, 128 executable digital-workspace tasks including 100 with privacy annotations, jointly measuring task performance, cloud cost and privacy exposure to evaluate the trade-offs of cloud participation throughout an agent workflow.",
+    "limitations": "A benchmark and analysis of the evaluated edge-cloud configurations, rather than a guarantee of privacy or task performance in a production workflow."
   },
   {
     "title": "METR Task Standard",
