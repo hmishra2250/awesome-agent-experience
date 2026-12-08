@@ -2849,6 +2849,15 @@
     "limitations": "A personal project whose rules and weights are the author's own. The only check of static scores against model behaviour is a small calibration (four servers, one model) that measures single-step tool selection, not task success. It is unrelated to the similarly named mcpgrade.dev security grader."
   },
   {
+    "title": "is-bleeding (Conversion Tracking Report)",
+    "url": "https://is-bleeding.com/",
+    "sourceType": "tool",
+    "year": null,
+    "section": "Readiness instruments",
+    "whyItMatters": "A free scanner from Zernio that loads a site's homepage in a real browser and reports its ad conversion tracking. For stores it adds an unscored agentic attribution section with three checks: whether requests sent with the ChatGPT, Claude and Perplexity user agents are refused or shut out by robots.txt, whether the store serves a Universal Commerce Protocol profile at /.well-known/ucp or an Agentic Commerce Protocol discovery document, and whether each ad network has a server path. The last check matters because an order an agent places through a checkout protocol loads no page, so a browser pixel never records it. Reports are also served as Markdown for agents (is-bleeding.com/scan.md) and through a command-line tool (npx is-bleeding).",
+    "limitations": "A vendor tool that points to the vendor's own server-side conversions product. The agent section is not scored, it checks only the homepage and well-known paths, a backend Conversions API is invisible to a page scan so server paths are partly inferred, and no published evidence yet shows that passing these checks predicts agent task success."
+  },
+  {
     "title": "GEO: Generative Engine Optimization",
     "url": "https://arxiv.org/abs/2311.09735",
     "sourceType": "paper",
