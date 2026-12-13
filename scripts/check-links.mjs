@@ -15,6 +15,7 @@ const requiredSections = [
   'Discovery and agent-readable web',
   'Documentation for agents',
   'Tool use, tool descriptions and MCP',
+  'Publishing and distribution',
   'Context, memory and handoffs',
   'Protocols and machine-readable surfaces',
   'Agent identity and authorization',
@@ -24,6 +25,7 @@ const requiredSections = [
   'Observability and traces',
   'Evaluation',
   'Readiness instruments',
+  'Search visibility and publisher controls',
   'GEO and AI search (adjacent)',
   'Related lists',
 ];

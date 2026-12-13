@@ -387,15 +387,6 @@
     "limitations": "A vendor blog post capturing one snapshot of specific agent versions in February 2026; agent headers change between releases, so the results need re-running before they are relied on."
   },
   {
-    "title": "RFC 9727: api-catalog: A Well-Known URI and Link Relation to Help Discovery of APIs",
-    "url": "https://www.rfc-editor.org/info/rfc9727",
-    "sourceType": "specification",
-    "year": 2025,
-    "section": "Discovery and agent-readable web",
-    "whyItMatters": "Defines /.well-known/api-catalog and a matching link relation that return a machine-readable index of a publisher's APIs with links to their descriptions and usage policies. It is a standards-track way for an agent to find a site's APIs without scraping a developer portal.",
-    "limitations": "A general API discovery standard that predates and is not specific to AI agents; it lists APIs but says nothing about how an agent should choose between them."
-  },
-  {
     "title": "MCP vs RAG vs NLWeb vs HTML: A Comparison of the Effectiveness and Efficiency of Different Agent Interfaces to the Web (Technical Report)",
     "url": "https://arxiv.org/abs/2511.23281",
     "sourceType": "paper",
@@ -421,6 +412,69 @@
     "section": "Discovery and agent-readable web",
     "whyItMatters": "Defines /.well-known/api-catalog and an api-catalog link relation that point to a document listing a publisher's APIs, so an automated client can find them without guessing paths. It is a small, standards-track discovery file to publish alongside OpenAPI descriptions.",
     "limitations": "Handles discovery only and does not describe the APIs themselves, and the RFC gives no evidence about how widely agents read it."
+  },
+  {
+    "title": "Search for Agents",
+    "url": "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Discovery and agent-readable web",
+    "whyItMatters": "Documents a site-local search endpoint with agent discovery metadata, Markdown source results and explicit index readiness responses, giving agents an alternative to crawling whole sites.",
+    "limitations": "Cloudflare beta with vendor-specific discovery conventions, indexing and billing constraints. Availability does not demonstrate adoption by agents or improvements in task completion."
+  },
+  {
+    "title": "Making sites using Cloudflare easier to find",
+    "url": "https://blog.cloudflare.com/ai-discovery",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Discovery and agent-readable web",
+    "whyItMatters": "Describes an opt-out programme for sharing public URL and page-change signals with search partners, illustrating infrastructure-level discovery beyond crawlable content.",
+    "limitations": "Vendor-reported pilot indexing results lack independent validation. Rollout to existing sites is planned for January 2027, and the programme gives no ranking, citation or traffic guarantee."
+  },
+  {
+    "title": "Which tools do Claude Code, Codex and Cursor choose? We measured 16,893 sessions to find out.",
+    "url": "https://armature.tech/blog/which-tools-coding-agents-install",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Discovery and agent-readable web",
+    "whyItMatters": "A vendor-run study checks coding-agent conversations and code changes to distinguish a tool being mentioned from being chosen for implementation. Its repository and simulated-approver design gives practitioners a concrete way to test discovery in the context where software is installed.",
+    "limitations": "Commercial vendor research using synthetic repositories, a model judge and a selected published subset of runs. The simulated approver accepts the leading option. These choices are not observed human procurement or evidence of market share."
+  },
+  {
+    "title": "How Codex and Claude Code changed their tool picks",
+    "url": "https://amplifying.ai/research/codex-vs-claude-code-december-2026",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Discovery and agent-readable web",
+    "whyItMatters": "Repeats matched development-tool questions against the same project snapshots in March and December, documenting model, CLI and scoring changes. Shows how to distinguish a primary choice from an unranked mention and why software-discovery measurements need dated configurations.",
+    "limitations": "Research from a commercial optimisation vendor across four project snapshots. Models, harnesses and scoring changed between periods, so recommendation shifts cannot be attributed to one cause or treated as purchases or general market rankings."
+  },
+  {
+    "title": "What Kimi K3 & GLM-5.2 Actually Choose (China's AI models vs Claude Sonnet 5)",
+    "url": "https://amplifying.ai/research/chinese-models-picks",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Discovery and agent-readable web",
+    "whyItMatters": "Pairs English and Chinese versions of development-tool questions within the same repositories and separates response-level recommendations from multiple primary picks. Provides an applied design for checking whether prompt language changes the markets and vendors an agent considers.",
+    "limitations": "Commercial vendor study limited to two languages, selected categories and US-origin requests. Each model uses a different native coding harness and web access differs, so between-agent differences do not isolate language ability or describe users throughout either market."
+  },
+  {
+    "title": "Source Preference in the Wild: How LLM Agents Favor Items by Source, and How to Reduce It",
+    "url": "https://arxiv.org/abs/2610.03195",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Discovery and agent-readable web",
+    "whyItMatters": "Tests product, hotel and paper selection while matching requirement satisfaction and display position, then hides or swaps source identities. Helps separate an agent favouring a familiar source from its finding an item that better satisfies the request.",
+    "limitations": "Preprint using selected search workflows and a source-blind model judge with sampled human validation. Snippet-based requirement matching cannot establish all real item qualities, and the manuscript promises code and data upon publication rather than providing a complete public replay."
+  },
+  {
+    "title": "Site tools in the ChatGPT browser",
+    "url": "https://learn.chatgpt.com/docs/webmcp",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Discovery and agent-readable web",
+    "whyItMatters": "Shows how a person can inspect the actions a site exposes through WebMCP and how an assistant can use them in the same signed-in page. The client describes its review of tool calls and the role of site permissions.",
+    "limitations": "OpenAI vendor guidance for its built-in browser. Availability depends on the model and workspace policy, and other clients may handle the same tools differently."
   },
   {
     "title": "AGENTS.md",
@@ -630,6 +684,60 @@
     "limitations": "Covers web platform development only, and its evals are run and reported by the project itself."
   },
   {
+    "title": "Make your docs agent-ready (Mintlify)",
+    "url": "https://www.mintlify.com/docs/ai/agent-ready-content",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Documentation for agents",
+    "whyItMatters": "Documents one publishing platform's combined delivery of a documentation MCP server, llms.txt, skill.md and per-page Markdown, providing a concrete example of offering several discovery and reading routes from the same documentation source.",
+    "limitations": "Vendor feature documentation with different behaviour on authenticated sites. Automatic publication of these surfaces does not establish that a particular agent discovers them or that their use improves task completion."
+  },
+  {
+    "title": "Agent directives (Fern)",
+    "url": "https://buildwithfern.com/learn/docs/ai-features/agent-directives",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Documentation for agents",
+    "whyItMatters": "Fern documents adding discovery instructions and product/version context to agent-readable pages, including links to each version's documentation index. This supplies an implementable pattern for reducing accidental mixing of API versions during integration work.",
+    "limitations": "Vendor implementation guidance without a controlled usability study. Hidden and authenticated versions are excluded from the version index block, and agents must still interpret the supplied context correctly."
+  },
+  {
+    "title": "Mind the Gap: A Deployed Multi-Agent System for Documentation Maintenance",
+    "url": "https://arxiv.org/abs/2611.23142",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Documentation for agents",
+    "whyItMatters": "Uses support-ticket evidence to detect documentation gaps and proposes reviewed repairs, connecting agent-facing documentation maintenance to observed unanswered questions and subsequent answer quality.",
+    "limitations": "A preprint reporting one service deployment. Most assessment uses model judges with a single-author human audit, and before-and-after repairs are tested on selected original tickets rather than new customer questions."
+  },
+  {
+    "title": "A Field Study of API Learning Obstacles",
+    "url": "https://www.microsoft.com/en-us/research/publication/field-study-api-learning-obstacles/",
+    "sourceType": "paper",
+    "year": 2011,
+    "section": "Documentation for agents",
+    "whyItMatters": "Reports developer learning obstacles and identifies documentation concerns including intent, examples, scenarios, finding an entry point and presentation. It provides empirical background for checking whether agent documentation explains when to use an API and shows a complete task, beyond listing its parameters.",
+    "limitations": "A study of more than 440 professional developers centred on Microsoft. Its findings concern human API learning, so any benefit to language-model agents needs a separate task-based evaluation."
+  },
+  {
+    "title": "What Should Developers Be Aware Of? An Empirical Study on the Directives of API Documentation",
+    "url": "https://arxiv.org/abs/1205.6363",
+    "sourceType": "paper",
+    "year": 2012,
+    "section": "Documentation for agents",
+    "whyItMatters": "Classifies 23 kinds of API directives, including parameter relationships, call sequences, exceptions and state constraints. The taxonomy helps audit whether tool documentation expresses conditions and obligations that a schema alone can leave implicit.",
+    "limitations": "An empirical study of object-oriented library documentation, with a 2012 journal reference and an earlier online edition. It does not test whether agents follow these directives or whether every category applies to an HTTP or MCP tool."
+  },
+  {
+    "title": "Do inconsistent docs hurt AI coding agents?",
+    "url": "https://developer.microsoft.com/blog/do-inconsistent-docs-hurt-ai-coding-agents/",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Documentation for agents",
+    "whyItMatters": "Uses controlled substitutions of historical documentation to measure incorrect implementation, recovery and extra work, showing how contradictory pages can affect agent workflows.",
+    "limitations": "Vendor study of three selected Dev Proxy contradictions with small, uneven samples and explicitly linked pages. Findings do not establish effects across products or discovery paths."
+  },
+  {
     "title": "Writing effective tools for agents — with agents",
     "url": "https://www.anthropic.com/research/writing-tools-for-agents",
     "sourceType": "essay",
@@ -720,14 +828,84 @@
     "limitations": "Vendor engineering post whose token saving comes from one illustrative workflow rather than a benchmark, and the pattern adds the cost and risk of running generated code."
   },
   {
-    "title": "Spaces: A CLI Built for Humans and Agents",
-    "url": "https://mistral.ai/news/spaces",
+    "title": "Command Line Interface Guidelines",
+    "url": "https://clig.dev/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Tool design guides",
+    "whyItMatters": "A practitioner reference for command-line contracts, covering help, structured output, standard streams, exit codes, non-interactive operation and distribution. These established conventions give agents an interface they can invoke and inspect without a person at the terminal.",
+    "limitations": "Written primarily for human CLI users and based on practitioner judgement. Following the guidance does not establish agent task success."
+  },
+  {
+    "title": "GitHub CLI structured output and formatting",
+    "url": "https://cli.github.com/manual/gh_help_formatting",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Tool design guides",
+    "whyItMatters": "Documents a deployed CLI contract in which callers select JSON fields and filter the result with a built-in jq expression, providing a concrete example of bounded, machine-readable output for agent and script consumers.",
+    "limitations": "Vendor documentation for commands that support the formatting flags. It does not imply that every GitHub CLI command has JSON output or that its schema is a cross-vendor convention."
+  },
+  {
+    "title": "GitHub CLI environment variables",
+    "url": "https://cli.github.com/manual/gh_help_environment",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Tool design guides",
+    "whyItMatters": "Separates unattended authentication, host and repository selection, terminal presentation and prompt suppression in an existing CLI, showing product teams which assumptions an agent or CI caller must be able to configure explicitly.",
+    "limitations": "Vendor-specific mutable documentation. Setting GH_PROMPT_DISABLED suppresses terminal prompting but does not grant credentials or authorise a requested operation."
+  },
+  {
+    "title": "Vercel CLI API command",
+    "url": "https://vercel.com/docs/cli/api",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Tool design guides",
+    "whyItMatters": "Shows how one product exposes authenticated API operations through its existing CLI, with explicit endpoint paths, JSON file input, pagination, OpenAPI-based interactive discovery and a mode that generates a curl request without executing it.",
+    "limitations": "Vendor material specific to Vercel accounts and permissions. Calling the command without an endpoint opens an interactive picker, so unattended callers need an explicit invocation."
+  },
+  {
+    "title": "Building Effective Agents",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "sourceType": "essay",
+    "year": 2024,
+    "section": "Tool use, tool descriptions and MCP",
+    "whyItMatters": "Explains common orchestration patterns and includes an appendix on designing tool interfaces, examples and constraints from an agent perspective. It connects tool design to choosing a workflow with an appropriate cost, latency and control structure.",
+    "limitations": "Vendor guidance from Anthropic rather than a comparative study. The live article warns that its tooling landscape has changed since December 2024, so use it for historical patterns and recheck implementation details in current documentation.",
+    "subsection": "Tool design guides"
+  },
+  {
+    "title": "A Practical Guide to Building Agents",
+    "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "whyItMatters": "Connects model, instruction and tool choices with orchestration, guardrails and human escalation, including escalation after repeated failures or before consequential actions. It is a useful industrial design checklist for assembling the human and machine surfaces of an agent workflow.",
+    "limitations": "An OpenAI vendor guide with examples using its SDK. The PDF does not state a publication date, and its examples and guardrail behaviour need comparison with current SDK documentation before implementation.",
+    "subsection": "Tool design guides"
+  },
+  {
+    "title": "Do AI coding agents struggle with non-REST APIs?",
+    "url": "https://developer.microsoft.com/blog/do-ai-coding-agents-struggle-with-non-rest-apis/",
     "sourceType": "essay",
     "year": 2026,
     "section": "Tool use, tool descriptions and MCP",
     "subsection": "Tool design guides",
-    "whyItMatters": "A case study of an internal platform CLI reworked once coding agents became users: every interactive prompt gains a flag equivalent feeding one execution path, a non-interactive mode fails loudly instead of waiting on input, plugin registries are introspectable as JSON, each project gets a generated context.json and AGENTS.md, and working-directory and config assumptions become explicit inputs. Its closing checklist is short enough to use as a review list for other command-line tools.",
-    "limitations": "Vendor engineering post about an internal tool; it describes one anecdotal agent run and makes no measured comparison of agent success before and after the changes."
+    "whyItMatters": "Compares equivalent REST, POST-only and RPC interfaces with and without accessible documentation, separating API usage from discovery when evaluating agent-facing services.",
+    "limitations": "Vendor experiment on a small fictional API in one harness. Authentication, pagination and large endpoint inventories were absent, limiting generalisation to production APIs."
+  },
+  {
+    "title": "Netlify Functions, designed for Agent Experience",
+    "url": "https://www.netlify.com/blog/netlify-functions-designed-for-agent-experience/",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Tool design guides",
+    "whyItMatters": "Explains deliberate interface changes for agents, including typed event handlers, explicit background configuration, regions in code and discoverable context imports.",
+    "limitations": "Vendor release report with concrete API examples but no controlled evidence that the changes improve agent success. Runtime and plan constraints require current documentation checks."
   },
   {
     "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
@@ -1030,6 +1208,56 @@
     "limitations": "Results depend on the enterprise platforms and backbone models chosen, and the comparison reflects how the authors built each alternative architecture."
   },
   {
+    "title": "Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?",
+    "url": "https://arxiv.org/abs/2612.07398",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Research on tool use and selection",
+    "whyItMatters": "Compiles recurring skill compositions into reusable task procedures with argument slots and verified rules, supplying a testable alternative when an agent repeatedly reconstructs the same workflow.",
+    "limitations": "A preprint evaluated mainly on four bounded benchmark environments. Benefits depend on recurring task families, routing and usable trajectory evidence, so deployment transfer requires its own task and cost checks."
+  },
+  {
+    "title": "Specialize by Subtraction: Deployment-Specific Configuration of Coding Agents",
+    "url": "https://arxiv.org/abs/2612.08852",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Research on tool use and selection",
+    "whyItMatters": "Selects a smaller tool set for a deployment from workload evidence while preserving retained definitions, and compares full-run charges and completion to test whether less tool exposure helps the intended workload.",
+    "limitations": "A preprint with small task samples and configuration-specific results. One transfer cost interval includes an increase, and pruning must be reassessed when the workload or tool dependencies change."
+  },
+  {
+    "title": "Tool-Prune: Calibrated Schema Pruning, Sub-Millisecond Offline Quantized Retrieval, and Confidence-Gated Tool Routing for AI Agents",
+    "url": "https://arxiv.org/abs/2612.12523",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Research on tool use and selection",
+    "whyItMatters": "Combines tool retrieval, schema pruning and confidence-based routing and examines prompt-cache costs in live sessions, making both candidate recall and the cost of changing a tool list visible.",
+    "limitations": "A library-author preprint focused on single-call routing and selected catalogues. Pruning can remove the required tool, direct dispatch does not generate arguments, and changing cached prefixes can increase costs."
+  },
+  {
+    "title": "The Control-Flow Tax: Specialized Decision Routing for LLM Agent Workflows",
+    "url": "https://arxiv.org/abs/2611.32365",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Research on tool use and selection",
+    "whyItMatters": "Separates bounded routing decisions from document generation and measures complete trajectories, illustrating why a cheaper routing call can still produce an expensive workflow if it causes repeated generation.",
+    "limitations": "A preprint with four software tasks and provider-specific models and reference tariffs. Its stated repository release is prospective, and the reported efficiency does not establish general task-quality equivalence."
+  },
+  {
+    "title": "Dependency-Complete Tool Discovery for Enterprise AI Agents",
+    "url": "https://arxiv.org/abs/2612.01375",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Research on tool use and selection",
+    "whyItMatters": "Makes tool discovery account for prerequisites, completion evidence and catalogue revisions, rather than retrieving a relevant operation alone. Separates available support, executed goal completion and caching costs through finite tasks and model runs over public tool implementations.",
+    "limitations": "Preprint with author-generated contracts and controlled revisions, not production enterprise catalogues. It does not infer contracts from natural descriptions or test live service changes. Aggregate release material and retained private records do not provide a public end-to-end implementation replay."
+  },
+  {
     "title": "Model Context Protocol architecture overview",
     "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
     "sourceType": "specification",
@@ -1150,6 +1378,326 @@
     "limitations": "Tests protocol behaviour and lets you exercise tools by hand; it does not measure whether agents choose or use the tools well."
   },
   {
+    "title": "MCP Generator (Fern)",
+    "url": "https://buildwithfern.com/learn/mcp-generator/get-started/overview",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Model Context Protocol",
+    "whyItMatters": "Documents generating and updating an MCP server from an OpenAPI description, with operation selection, separate toolsets, custom hooks and OAuth. It is a concrete API-to-agent distribution workflow whose failure path retains the previous deployment.",
+    "limitations": "Vendor product documentation for supported OpenAPI operations. Generating a callable tool for an operation does not validate its description, workflow semantics or suitability for an agent, and hosted deployments are billed by tool calls."
+  },
+  {
+    "title": "agent-browser",
+    "url": "https://github.com/vercel-labs/agent-browser",
+    "sourceType": "repository",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Browser and computer use",
+    "whyItMatters": "Vercel's browser automation CLI exposes a persistent browser through short shell calls and accessibility-tree snapshots with element references, providing a concrete implementation of the observe, act and verify loop and version-matched instructions.",
+    "limitations": "A vendor-maintained implementation with rapidly changing commands and browser support. Element references can become stale after page changes, and the repository does not independently establish task success for another product."
+  },
+  {
+    "title": "Playwright MCP",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "sourceType": "repository",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Browser and computer use",
+    "whyItMatters": "Microsoft's implementation exposes browser interaction through structured accessibility snapshots, with persistent profiles, isolated contexts and attachment to an existing browser. Its documented configuration makes session state and observable browser actions explicit when testing agent-facing websites.",
+    "limitations": "The repository warns that origin allowlists and blocklists are not security boundaries and do not cover redirects. Browser automation capability alone supplies no evidence that a target website is usable or that an agent completes its task."
+  },
+  {
+    "title": "Chrome DevTools for agents",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "sourceType": "repository",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Browser and computer use",
+    "whyItMatters": "Google's MCP server and CLI let coding agents inspect browser network requests, console messages and performance traces as well as automate interactions, giving teams a way to diagnose whether failures arise from their website or the agent's actions.",
+    "limitations": "Official support covers Chrome and Chrome for Testing. The tools expose browser data to clients, collect usage statistics by default, and may send trace URLs to CrUX unless disabled, so inspect configuration before using sensitive sessions."
+  },
+  {
+    "title": "Introducing Stagehand",
+    "url": "https://docs.stagehand.dev/v3/first-steps/introduction",
+    "sourceType": "framework",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Browser and computer use",
+    "whyItMatters": "Browserbase's framework separates natural-language action, schema-based extraction, action discovery and autonomous execution into four primitives, letting practitioners compare individual model-mediated operations with a complete browser-agent workflow.",
+    "limitations": "Vendor documentation describes intended framework capabilities without independent outcome evidence. The cited page targets v3 and includes a particular preview-model example, so check current compatibility before reproducing it."
+  },
+  {
+    "title": "Browser Use",
+    "url": "https://github.com/browser-use/browser-use",
+    "sourceType": "repository",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Browser and computer use",
+    "whyItMatters": "An open-source browser agent whose current 1.0 design runs model-written Python in a persistent REPL over CDP, with local, existing-profile and cloud browser options. Its migration and session documentation expose how the execution interface and browser state affect integration work.",
+    "limitations": "Vendor-maintained software with cloud defaults and substantial API changes from 0.x. The README says secret substitution is not a sandbox because model-written Python can read the values. Vendor benchmark rankings require separate methodological review."
+  },
+  {
+    "title": "Browser and computer use with the SDK toolsets",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Browser and computer use",
+    "whyItMatters": "Anthropic documents the driver contract between an agent harness and a browser or desktop, including browser-state reports, error handling, policy hooks, approvals and early tool execution during streaming. It makes the interface implementer's responsibilities unusually explicit.",
+    "limitations": "Vendor documentation for beta toolsets. Developers supply and isolate the actual driver. The SDK does not recheck inputs changed by an execute override, and an eagerly started action can occur even if the model never receives its result."
+  },
+  {
+    "title": "Browser tool (Perplexity Agent API)",
+    "url": "https://docs.perplexity.ai/docs/agent-api/tools/browser",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Tool use, tool descriptions and MCP",
+    "subsection": "Browser and computer use",
+    "whyItMatters": "Documents a managed browser with accessibility-tree element references, direct or programmatic calls, per-call response records and a live viewer. The failure and continuation sections show why browser state, successful tool calls and the final narrative need separate checks.",
+    "limitations": "Vendor service documentation. The browser has no enforced site or function restriction parameter, and allowed_domains is ignored. Each request starts a fresh browser, including continuations, while the live view permits watching only and cannot replay a completed run."
+  },
+  {
+    "title": "npm package.json executable and package metadata",
+    "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Defines the bin mapping that makes a JavaScript CLI executable after installation, along with package files, runtime requirements and repository metadata. It closes the gap between documenting an agent-facing command and distributing an installable artefact.",
+    "limitations": "npm-specific reference for the v11 documentation channel. Executable installation and accurate metadata do not establish whether an agent can use the installed command successfully.",
+    "subsection": "CLI packages"
+  },
+  {
+    "title": "npm pack",
+    "url": "https://docs.npmjs.com/cli/v11/commands/npm-pack/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Documents building and inspecting the actual package tarball, including dry-run and JSON reporting, so CLI and MCP package maintainers can test the artefact an agent installs rather than relying only on a working source checkout.",
+    "limitations": "A packaging command reference, without an agent evaluation method. A complete tarball can still contain faulty, unsafe or poorly documented commands.",
+    "subsection": "CLI packages"
+  },
+  {
+    "title": "npm publish",
+    "url": "https://docs.npmjs.com/cli/v11/commands/npm-publish/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Defines registry publication, scoped package access, included files and immutable name/version pairs, supplying the release contract behind installation instructions for agent-facing JavaScript CLIs and local MCP servers.",
+    "limitations": "Registry-specific operational documentation. Publication makes a package available for installation but does not certify its security, relevance or placement in an agent client's discovery interface.",
+    "subsection": "CLI packages"
+  },
+  {
+    "title": "npm trusted publishing for packages",
+    "url": "https://docs.npmjs.com/trusted-publishers/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Documents OIDC publication from supported hosted CI providers, workflow-bound publishing permissions, and provider-specific provenance generation. Maintainers of CLIs, SDKs and MCP packages get a concrete way to reduce reliance on long-lived publishing tokens.",
+    "limitations": "Provider support, minimum client versions and registry controls change over time. Provenance identifies release origin and build context. It does not prove that a package is free of malicious behaviour.",
+    "subsection": "CLI packages"
+  },
+  {
+    "title": "npm staged publishing for packages",
+    "url": "https://docs.npmjs.com/staged-publishing/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Separates uploading a release candidate from making its contents publicly installable, with maintainer review and 2FA approval and optional stage-only CI permissions. This is a concrete release boundary for automation maintaining agent-facing packages.",
+    "limitations": "An npm-specific workflow requiring supported client and runtime versions. Staging a new package creates a public placeholder, and approval alone does not establish the quality or safety of the artefact.",
+    "subsection": "CLI packages"
+  },
+  {
+    "title": "Adding Software to Homebrew",
+    "url": "https://docs.brew.sh/Adding-Software-to-Homebrew",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Maps the path from a released command-line tool to a Homebrew package, including package acceptance policy, immutable release sources, checksum verification, formula tests and audits. It supplies a maintained distribution checklist for agents whose environment uses Homebrew.",
+    "limitations": "Homebrew maintainer guidance whose acceptance and platform requirements apply independently of npm or other channels. It does not promise inclusion or increased agent discovery.",
+    "subsection": "CLI packages"
+  },
+  {
+    "title": "Publish an MCP Server to the MCP Registry",
+    "url": "https://modelcontextprotocol.io/registry/quickstart",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Walks a server publisher through package preparation, registry metadata, namespace authentication and publication, providing a concrete route from a working server to discoverable installation information.",
+    "limitations": "Official maintainer instructions for a preview registry. Publication does not establish client compatibility, directory inclusion or measured adoption.",
+    "subsection": "MCP servers and client directories"
+  },
+  {
+    "title": "How to Authenticate When Publishing to the Official MCP Registry",
+    "url": "https://modelcontextprotocol.io/registry/authentication",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Explains which GitHub and domain authentication methods grant each publishing namespace, including the current organisation-login limitation that can otherwise block a legitimate release.",
+    "limitations": "Registry publishing identity is separate from end-user authorisation to call server tools. These mutable instructions need checking before each release.",
+    "subsection": "MCP servers and client directories"
+  },
+  {
+    "title": "Publishing Remote Servers to the MCP Registry",
+    "url": "https://modelcontextprotocol.io/registry/remote-servers",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Documents hosted endpoint metadata, transport options, URL variables and the distinction between registry namespace ownership and remote endpoint ownership, useful when assessing a listed provider.",
+    "limitations": "The registry verifies the publishing namespace without verifying ownership of the remote URL. A matching endpoint is insufficient evidence of publisher identity.",
+    "subsection": "MCP servers and client directories"
+  },
+  {
+    "title": "Versioning Published MCP Servers",
+    "url": "https://modelcontextprotocol.io/registry/versioning",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Sets out immutable publication versions and sorting rules, helping publishers plan metadata corrections and helping consumers understand which record will be returned as latest.",
+    "limitations": "Version ordering and metadata immutability describe registry records. A hosted endpoint can still change independently unless its operator controls compatibility.",
+    "subsection": "MCP servers and client directories"
+  },
+  {
+    "title": "Submit a connector to the Claude directory",
+    "url": "https://claude.com/docs/connectors/building/submission",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Provides the vendor submission path and listing materials for remote MCP connectors and MCP Apps, including the current route for distributing local servers through plugins.",
+    "limitations": "Vendor requirements are specific to Claude and can change independently of MCP. Accepting a submission does not establish general task success or market visibility.",
+    "subsection": "MCP servers and client directories"
+  },
+  {
+    "title": "Claude connector pre-submission checklist",
+    "url": "https://claude.com/docs/connectors/building/review-criteria",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Makes directory review concrete through separate read and write tools, truthful descriptions, annotations, functional checks and restrictions on instructions embedded in tool descriptions.",
+    "limitations": "These are vendor directory review criteria, with product-specific scope restrictions. They should not be represented as universal MCP protocol requirements.",
+    "subsection": "MCP servers and client directories"
+  },
+  {
+    "title": "Upload and submit your plugin to OpenAI",
+    "url": "https://developers.openai.com/plugins/deploy/submission",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Explains plugin packaging, publishing identity, domain verification, MCP scans and separate hosted-tool updates for distribution through the shared ChatGPT and Codex directory.",
+    "limitations": "Vendor documentation for a changing submission workflow. Earlier Apps SDK submission links redirect here, and registry publication does not complete this process.",
+    "subsection": "MCP servers and client directories"
+  },
+  {
+    "title": "OpenAI plugin submission errors and requirements",
+    "url": "https://developers.openai.com/plugins/deploy/submission-errors",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Lists the concrete final submission checks for remote MCP plugins, including tool annotations, review cases, reviewer access and current scans, helping teams distinguish upload validation from directory readiness.",
+    "limitations": "The requirements are specific to the OpenAI public directory and may differ from private workspace installation and other MCP clients.",
+    "subsection": "MCP servers and client directories"
+  },
+  {
+    "title": "Build skills for ChatGPT and Codex",
+    "url": "https://learn.chatgpt.com/docs/build-skills",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Documents standalone skill loading, repository and personal locations, explicit and implicit activation, and packaging skills for broader distribution. It gives authors a current source for Codex installation behaviour and the limits of the initial skill catalogue context.",
+    "limitations": "Mutable vendor documentation whose supported surfaces and load paths can change. Sharing the common SKILL.md format does not establish compatibility with every host or automatic activation on a particular prompt.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "Build skills for OpenAI plugins",
+    "url": "https://developers.openai.com/plugins/build/skills",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Explains how to turn a product workflow into a packaged skill, including tool sequences, decision points, output requirements and dependency declarations, while keeping authentication and controlled actions in the connected service.",
+    "limitations": "OpenAI-specific authoring guidance with illustrative examples. Its instructions do not establish that an installed skill triggers correctly or improves task success.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "Package an OpenAI plugin",
+    "url": "https://developers.openai.com/plugins/build/plugins",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Maps portable Agent Plugins manifests, bundled skills, OpenAI-specific extensions, local marketplaces and workspace publication, giving product teams concrete packaging and distribution paths across ChatGPT and Codex.",
+    "limitations": "Vendor documentation with surface-specific support and legacy compatibility paths. Local or workspace availability does not establish eligibility for public directory publication.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "Extend Claude Code with skills",
+    "url": "https://code.claude.com/docs/en/skills",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Documents Claude Code skill locations, invocation controls, frontmatter and supporting resources, so authors can distinguish the shared skill format from the client's specific loading and execution behaviour.",
+    "limitations": "Vendor documentation covering several Claude-specific extensions. Authors need to recheck those features separately when distributing the same skill to another client.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "Create a Claude Code plugin marketplace",
+    "url": "https://code.claude.com/docs/en/plugins/create-marketplace",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Provides a maintained walkthrough for listing a plugin in marketplace.json, resolving relative package sources, validating the catalogue and installing from a local marketplace before hosting it for other users.",
+    "limitations": "Claude Code-specific distribution guidance. A valid marketplace file establishes package discoverability for its subscribers and does not certify the bundled skill or guarantee public directory acceptance.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "Publish and distribute a Claude Code plugin",
+    "url": "https://code.claude.com/docs/en/plugins/publish",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Compares direct folder sharing, a maintainer-controlled marketplace and Anthropic directory submission, and explains release versions, update behaviour and component support across Claude surfaces.",
+    "limitations": "Vendor-specific requirements and eligibility are mutable. Successful local validation covers a subset of directory checks, and different client surfaces can load different plugin components.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "Adding agent skills for GitHub Copilot",
+    "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Documents project and personal skill paths, script permissions, automatic selection and the GitHub CLI preview workflow for discovering, inspecting, installing and updating skills, giving authors a concrete cross-client compatibility reference.",
+    "limitations": "Vendor documentation with features that vary by Copilot surface. GitHub explicitly states that distributed skills are unverified, and frontmatter metadata does not establish that their instructions or code are safe.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "GitHub CLI skill publication",
+    "url": "https://cli.github.com/manual/gh_skill_publish",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Documents skill discovery paths, format validation, a dry-run mode and release-based publication through gh skill publish, making repository distribution and validation explicit for skill maintainers.",
+    "limitations": "A public-preview CLI contract that can change. Format checks and a GitHub release do not verify a skill's behaviour, permissions or usefulness on target agents.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "Vercel Skills CLI",
+    "url": "https://github.com/vercel-labs/skills",
+    "sourceType": "repository",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "An upstream installer for distributing skill directories to supported coding-agent clients, with explicit skill and host selection, project or personal scope, and update management. It connects a published skill repository to installation instructions users can actually run.",
+    "limitations": "Vendor-maintained tooling with changing runtime and client requirements. Installer support for a host does not establish that a particular skill is compatible with that host or improves its task outcomes.",
+    "subsection": "Skills and plugins"
+  },
+  {
+    "title": "skills.sh distribution and leaderboard FAQ",
+    "url": "https://www.skills.sh/docs/faq",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Publishing and distribution",
+    "whyItMatters": "Explains repository installation, skill packs, update behaviour and how anonymous CLI installation telemetry feeds the skills.sh leaderboard, helping publishers understand what this discovery channel measures.",
+    "limitations": "The directory operator's own description of its telemetry and rankings. Installation counts provide no measurement of successful activation, task completion or independent quality.",
+    "subsection": "Skills and plugins"
+  },
+  {
     "title": "Effective context engineering for AI agents",
     "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
     "sourceType": "essay",
@@ -1222,12 +1770,129 @@
     "limitations": "Preprint on a controlled testbed with three models, so leakage rates may differ in production systems."
   },
   {
-    "title": "OpenAPI Specification v3.2.0",
-    "url": "https://spec.openapis.org/oas/v3.2.0.html",
-    "sourceType": "specification",
+    "title": "Context engineering in Deep Agents",
+    "url": "https://docs.langchain.com/oss/python/deepagents/context-engineering",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Documents how one agent harness separates startup instructions, per-run context, compression, subagent isolation and persistent memory. Its distinction between always-loaded memory and progressively loaded skills gives implementers specific context behaviours to inspect and evaluate.",
+    "limitations": "Vendor documentation describing one framework's mechanisms. Configured files, skills and returned subagent results still need accuracy and permission checks, and the page does not establish that its defaults outperform other context policies."
+  },
+  {
+    "title": "Compaction (OpenAI API)",
+    "url": "https://developers.openai.com/api/docs/guides/compaction",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Documents explicit and automatic conversation compaction, replay order and the treatment of changed configuration and tool declarations. These details make a context-window transition a testable API integration boundary for long-running agents.",
+    "limitations": "Vendor API documentation. Compaction state is opaque, and hosted MCP endpoints and current credentials must be supplied again even when a server label survives compaction. Correct replay does not independently establish that every task constraint was retained."
+  },
+  {
+    "title": "Effective harnesses for long-running agents",
+    "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "sourceType": "essay",
     "year": 2025,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Describes an initializer and incremental coding-agent pattern that carries feature status, progress logs and git history across fresh sessions, with browser-based end-to-end checks. It offers concrete handoff artefacts for investigating failures that conversation compaction alone leaves unresolved.",
+    "limitations": "Vendor engineering report based on Anthropic's own app-building experiments and models. Its recommended artefacts and prompts are a worked harness design without an independent controlled comparison across products or agent implementations."
+  },
+  {
+    "title": "Experience Rot: Experienced Agents Fail Where Novices Succeed",
+    "url": "https://arxiv.org/abs/2611.20922",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Isolates silent tool-interface changes and compares agents with current, outdated and absent experience, showing why reusable memories and skills need checks against the running service and its actual results.",
+    "limitations": "A preprint using small synthetic services, short tasks and six models in one minimal loop. It isolates individual changes, and its results do not establish failure rates across deployed memory systems."
+  },
+  {
+    "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+    "url": "https://arxiv.org/abs/2612.10884",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Separates learning across related tasks from learning across retries and compares in-context and external memory over long task streams, making seed sensitivity, policy changes and feedback quality explicit evaluation concerns.",
+    "limitations": "A preprint covering six controlled task suites and selected memory mechanisms. Reduced exploration does not consistently improve success, and robustness observed under benchmark compaction may not transfer to cluttered workspaces."
+  },
+  {
+    "title": "Semantic Context Handoff with On-Demand Evidence for Long-Horizon Agents",
+    "url": "https://arxiv.org/abs/2611.24357",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Separates compact working state from addressable historical evidence so earlier observations can return when an interpretation changes, supplying a concrete alternative to permanently discarding evidence during compaction.",
+    "limitations": "A preprint with repeated statistical evaluation concentrated on one coding benchmark and model. Other settings mainly provide single-run breadth, and provenance links preserve addressability without proving semantic support."
+  },
+  {
+    "title": "Situated Memory for Future Agent Decisions: Roles, Value, and Feedback",
+    "url": "https://arxiv.org/abs/2611.37601",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Models memory retention around the decisions an agent may later make, including who can authorise them and the cost of losing evidence, helping designers distinguish useful facts from actionable permission.",
+    "limitations": "A preprint relying on paired simulations and exploratory replay with offline demand labels and reference plans. Extracting useful evidence from ordinary dialogue and transfer to other domains remain unresolved."
+  },
+  {
+    "title": "When Do Summaries Become Instructions? Unsupported Policy in LLM Agents' Self-Written Handoff Summaries",
+    "url": "https://arxiv.org/abs/2611.06545",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Uses explicit permission ledgers and replayed continuations to test whether an agent invents restrictions or approvals while summarising, giving handoff designers a way to audit how authority survives compaction.",
+    "limitations": "A preprint mainly using small open-weight models and synthetic tasks. Several behavioural analyses are exploratory, and successors lack the original request, which may amplify the summary's influence."
+  },
+  {
+    "title": "CORE-MAS: Counterfactual, Task-Aware Recoverable Memory for Collaborative LLM Agents",
+    "url": "https://arxiv.org/abs/2612.07503",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Represents evidence dependencies and allocates records across agents under storage limits, then attempts targeted recovery after memory loss, making collective memory assessable by retained task capability.",
+    "limitations": "A preprint with strongest evidence in synthetic procurement tasks and partial transfer to adapted benchmarks. Tight-budget gains disappear when coordinator loss is included, and strong single-copy placement can be competitive."
+  },
+  {
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "url": "https://arxiv.org/abs/2307.03172",
+    "sourceType": "paper",
+    "year": 2023,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Moves relevant evidence through input positions in document question answering and key-value retrieval, showing why context length and effective use of context need separate evaluation. It gives documentation and memory designers a concrete positional test to run on their own agent inputs.",
+    "limitations": "The arXiv work first appeared in 2023 and reports a TACL acceptance. Its tasks and model generations do not establish how current agents use tools, persistent memory or every position in a longer workflow."
+  },
+  {
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "url": "https://arxiv.org/abs/2310.08560",
+    "sourceType": "paper",
+    "year": 2023,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Introduces explicit movement between a limited working context and external recall or archival storage through model-called functions. Its conversation and document experiments give a concrete early design for persistent agent memory, including how control flow requests more retrieval before answering.",
+    "limitations": "A research prototype first released in 2023 and revised in 2024. Its experiments cover particular models and tasks, and do not establish retention, deletion, access-control or reliability guarantees for a production memory service."
+  },
+  {
+    "title": "Meta Business Agent on WhatsApp: end-to-end setup",
+    "url": "https://developers.facebook.com/documentation/meta-business-agent/get-started",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Shows how account access, onboarding, webhook subscriptions, audience and entry-point routing interact when a business connects an agent to a real messaging channel.",
+    "limitations": "Meta vendor documentation for eligible WhatsApp business numbers. Onboarding and a successful test call alone leave live routing unchanged."
+  },
+  {
+    "title": "Is \"sort by impact\" just vibes?",
+    "url": "https://developer.microsoft.com/blog/is-sort-by-impact-just-vibes/",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Context, memory and handoffs",
+    "whyItMatters": "Examines repeated agent rankings under ambiguous and explicit objectives, showing how domain context and supplied metrics can determine an unstated meaning of impact.",
+    "limitations": "Vendor experiment with synthetic eight-item business lists and selected models in one harness. Ranking consistency does not establish that the chosen objective is useful or correct."
+  },
+  {
+    "title": "OpenAPI Specification v3.2.1",
+    "url": "https://spec.openapis.org/oas/v3.2.1.html",
+    "sourceType": "specification",
+    "year": 2026,
     "section": "Protocols and machine-readable surfaces",
-    "whyItMatters": "OpenAPI remains a practical bridge between HTTP APIs, developer docs, and agent-readable operation metadata.",
+    "whyItMatters": "Describes operations, parameters, authentication and responses in a machine-readable contract. A tool generator can use these definitions to map an agent request to an HTTP call.",
     "limitations": "An OpenAPI file can be syntactically valid while still being poor AX if operation names, examples, errors, and auth flows are unclear."
   },
   {
@@ -1318,7 +1983,7 @@
     "year": 2026,
     "section": "Protocols and machine-readable surfaces",
     "whyItMatters": "Defines the RateLimit-Policy and RateLimit response headers so a server can advertise its quota policies and remaining capacity. Agent clients can then pace requests from a machine-readable signal rather than learning limits from 429 responses.",
-    "limitations": "A working group Internet-Draft, not an RFC; revision 11 expires on 24 November 2026, so check for a newer revision before citing details."
+    "limitations": "The IETF httpapi working group published revision 12 on 20 November 2026. This draft can change, and advertised capacity does not guarantee that the next request will succeed."
   },
   {
     "title": "A2A Protocol Technology Compatibility Kit (TCK)",
@@ -1591,6 +2256,51 @@
     "limitations": "Vendor security research based on a handful of responsibly disclosed cases rather than a systematic measurement."
   },
   {
+    "title": "Execution-Bound Authorization for Delegated AI Agents",
+    "url": "https://arxiv.org/abs/2612.00103",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Agent identity and authorization",
+    "whyItMatters": "Defines a gateway-enforced delegation design that binds single-use approval to a canonical tool call, with explicit scope, expiry and policy checks, clarifying how identity and permission relate to the action executed.",
+    "limitations": "A research protocol preprint with guarantees conditional on trusted gateway and authorisation components. Its strongest injection result uses an oracle approver, while automatic approval provides little protection against malicious choices."
+  },
+  {
+    "title": "Entra Agent ID lifecycle policies",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/agent-lifecycle-policies",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Agent identity and authorization",
+    "whyItMatters": "Makes identity retirement operational through sponsor reconfirmation, minimum sponsor counts, inactivity rules, notifications and staged disablement or deletion when agent accountability lapses.",
+    "limitations": "Requires the documented Microsoft licences and roles. Inactivity measures token issuance, which cannot establish whether an agent remains useful or completes tasks successfully."
+  },
+  {
+    "title": "What is Dynamic permissions? (Preview)",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/dynamic-permissions-overview",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Agent identity and authorization",
+    "whyItMatters": "Separates excessive-permission detection from task-scoped permission assignment, explaining privilege classification and separation-of-duties checks for agents accessing business applications.",
+    "limitations": "Preview coverage for excessive-access detection currently targets Snowflake identities. Task-scoped assignment is a separate participation preview with unsettled final licensing."
+  },
+  {
+    "title": "Agent and workload identity (Preview)",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Agent identity and authorization",
+    "whyItMatters": "Explains service-attested workload identities added to IAM role sessions, with per-agent attribution, policy scoping and short-lived SPIFFE credentials for authentication across service boundaries.",
+    "limitations": "This AWS capability is in preview and adds identity to existing IAM roles. Supported compute, identity granularity and service integration still bound its attribution and access controls."
+  },
+  {
+    "title": "Design Tenets for Agent Identity Management Systems",
+    "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Agent identity and authorization",
+    "whyItMatters": "Proposes ten identity design principles covering distinct agent identification, attenuated delegation, revocable authority, human escalation and architectural separation of policy enforcement from agent reasoning.",
+    "limitations": "An initial NIST design vision informed by stakeholder engagement and public comments, rather than a final standard, conformance scheme or evaluation of deployed systems."
+  },
+  {
     "title": "Agentic Commerce Protocol (ACP)",
     "url": "https://github.com/agentic-commerce-protocol/agentic-commerce-protocol",
     "sourceType": "specification",
@@ -1744,6 +2454,60 @@
     "limitations": "Pilot preprint whose authors declare an affiliation with a company that has a commercial interest in merchant assessment; the scanner is available only on request, and the readiness weights have not been validated against purchase outcomes."
   },
   {
+    "title": "Verify and claim your online store (Google Merchant Center)",
+    "url": "https://support.google.com/merchants/answer/11586344?hl=en",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Agentic commerce and payments",
+    "whyItMatters": "Explains the distinction between proving control of a shop and associating its URL with a merchant account, with verification methods and rules for existing claims and shared accounts.",
+    "limitations": "Google vendor account guidance. Successful verification and claiming do not establish product approval, recommendation or transaction success."
+  },
+  {
+    "title": "Free listings for products (Google Merchant Center)",
+    "url": "https://support.google.com/merchants/answer/13889434?hl=en",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Agentic commerce and payments",
+    "whyItMatters": "Documents organic product distribution across Google surfaces, including free listing settings, eligibility, required catalogue attributes, shipping requirements and product diagnostics.",
+    "limitations": "Google vendor guidance with country- and product-specific conditions. Permission to show a product does not guarantee display or an order."
+  },
+  {
+    "title": "Product data specification (Google Merchant Center)",
+    "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+    "sourceType": "specification",
+    "year": null,
+    "section": "Agentic commerce and payments",
+    "whyItMatters": "Defines catalogue attribute names, value formats, stable identifiers and conditional requirements that merchants need to keep product data consistent across feeds and their storefronts.",
+    "limitations": "Google-specific ingestion requirements vary by product type and target country. Satisfying the format does not establish a ranking benefit or agent task success."
+  },
+  {
+    "title": "Merchant listing structured data (Google Search)",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Agentic commerce and payments",
+    "whyItMatters": "Explains Product and Offer markup, including price, availability and fulfilment details, and provides a validation and deployment process for machine-readable product pages.",
+    "limitations": "Google vendor requirements for eligible merchant listing experiences. Valid markup and passing its test do not guarantee that a product will be displayed."
+  },
+  {
+    "title": "How to use conversational attributes (Google Merchant Center)",
+    "url": "https://support.google.com/merchants/answer/17085370?hl=en",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Agentic commerce and payments",
+    "whyItMatters": "Documents optional catalogue fields for product questions, linked documents, relationships and variant details, giving agents additional facts for suitability questions beyond basic price and stock.",
+    "limitations": "Google vendor guidance says these fields complement primary data. It does not publish measured effects on recommendations or require duplication of existing descriptions."
+  },
+  {
+    "title": "Submit product feeds (OpenAI Commerce)",
+    "url": "https://developers.openai.com/commerce/guides/submit-product-feeds",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Agentic commerce and payments",
+    "whyItMatters": "Connects the OpenAI product schema to merchant onboarding, identity verification, market selection and snapshot delivery, making catalogue distribution requirements actionable.",
+    "limitations": "OpenAI vendor onboarding guidance depends on account access. A product feed supplies catalogue data while live offer checks and purchase actions remain separate capabilities."
+  },
+  {
     "title": "What You Approve Is What Executes: Consent Integrity for Black-Box LLM Agents",
     "url": "https://arxiv.org/abs/2606.02668",
     "sourceType": "paper",
@@ -1875,8 +2639,8 @@
     "sourceType": "specification",
     "year": 2026,
     "section": "Human control, approval and recovery",
-    "whyItMatters": "A vendor-neutral way for a client to mark a POST or PATCH as safe to retry and for a server to answer retries, including 409 for a request still being processed and 422 for a reused key with a different payload. Agents that cannot tell whether a timed-out write succeeded need exactly this contract, and it generalises the Stripe pattern already in the list.",
-    "limitations": "A working-group Internet-Draft aimed at the Standards Track, not yet an RFC, so details may still change."
+    "whyItMatters": "Describes how a server can recognise a repeated write after a timeout. Revision 09 recommends 409 for a request still in progress and 422 for a key reused with a different payload.",
+    "limitations": "The working group draft depends on the service implementing and documenting its key policy. Sending a key alone cannot prevent a duplicate operation."
   },
   {
     "title": "Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents",
@@ -2003,6 +2767,195 @@
     "section": "Human control, approval and recovery",
     "whyItMatters": "A preregistered comparison of free-text, structured JSON and signed requirement-manifest handoffs between an orchestrator and subagents, finding that signing stops tampering in transit and that deterministic checks outperform an LLM checker, while the extraction step before signing remains the weak point. It offers a concrete pattern for carrying a user's requirements intact through delegation.",
     "limitations": "Preprint on synthetic tasks, with code and logs available only on request from the authors."
+  },
+  {
+    "title": "Resume stopped agents (Google ADK)",
+    "url": "https://adk.dev/runtime/resume/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Documents event-based recovery for sequential, loop and parallel agent workflows, with explicit configuration and invocation identifiers. Its explanation of replaying completed tool results and retrying unfinished tools gives implementers a concrete recovery contract to test.",
+    "limitations": "Vendor framework guidance with language-specific version requirements and experimental Java support. Tool execution is at least once and may repeat, custom agents need additional work, and resuming after modifying the workflow is unsupported."
+  },
+  {
+    "title": "Interrupts (LangGraph)",
+    "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Documents persistent interruption and resumption with external input, including typed response schemas, approval, review/edit and parallel interrupt handling. It explains that a resumed node starts again from its beginning, making replay behaviour part of the approval design.",
+    "limitations": "Vendor framework documentation requiring a checkpointer and stable thread identifier. Code before an interrupt runs again after resume, and a JSON Schema dictionary exposes a schema without validating the resume value, so applications must enforce consequential decisions."
+  },
+  {
+    "title": "Durable Execution (Pydantic AI)",
+    "url": "https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Documents how durable engines journal model requests and wrapped tool calls, replay completed results and retry interrupted work. Its engine differences and unsupported capabilities help teams distinguish persisted conversation state from reproducible execution after a crash.",
+    "limitations": "Maintainer guidance spanning several engines whose wrapping and streaming behaviour differ. Some browser, peer and REPL capabilities cannot survive replay, and events can be delivered more than once if a crash occurs before a result is recorded."
+  },
+  {
+    "title": "Human-in-the-loop patterns (Cloudflare Agents)",
+    "url": "https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Distinguishes MCP elicitation, durable Workflow approval and approval of connector calls from model-generated code, with examples of expiry, rejection, progress reporting and escalation. It helps developers choose the actual layer at which a delegated operation pauses.",
+    "limitations": "Vendor implementation documentation whose examples need application-specific access control. Workflow approval waits have a maximum duration, timeout handling can also catch other wait failures, and failure notification to the Agent is best effort."
+  },
+  {
+    "title": "Human-in-the-loop (Amazon Nova Act)",
+    "url": "https://docs.aws.amazon.com/nova-act/latest/userguide/hitl.html",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Documents two distinct recovery interfaces for browser workflows, asynchronous approval of a screenshot-backed decision and live human takeover of the browser. Its SDK and deployment instructions make the supervisor interface, notifications and timeout handling explicit implementation work.",
+    "limitations": "Vendor documentation. HITL is supplied through SDK integration rather than as a managed AWS service, and teams deploy the provided intervention service or build their own. The page offers implementation advice without independent task-success evidence."
+  },
+  {
+    "title": "From Traces to Work Representations: Supporting Sensemaking of Long-Horizon AI Agent Work",
+    "url": "https://arxiv.org/abs/2612.01143",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Tests an interface that organises agent work into versioned outcomes, reasons and linked evidence, offering a concrete approach to helping people understand what changed while they were away.",
+    "limitations": "A preprint with 34 participants reviewing two recorded agent tasks. It measures understanding and review time, with live steering effectiveness and the faithfulness of automated extraction still unresolved."
+  },
+  {
+    "title": "Checking Retry Transparency in Agent Tools",
+    "url": "https://arxiv.org/abs/2611.23307",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Examines whether an earlier write can still interfere after a retry succeeds and makes completion boundaries and effect contracts explicit, strengthening the evidence needed before automatically retrying agent actions.",
+    "limitations": "A preprint based on manually constructed contracts and selected paths from six MCP components. Bounded interleaving checks are conditional on those contracts and provide no estimate of defect prevalence."
+  },
+  {
+    "title": "Can You Undo It? Reversibility Classes for AI Agent Actions",
+    "url": "https://arxiv.org/abs/2611.22075",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Proposes argument-sensitive reversibility labels and state-capture requirements, then probes file, Git, database and browser recovery, helping approval designers specify what restoring an action actually requires.",
+    "limitations": "A preprint whose registry review is AI-assisted and lacks independent multi-rater validation. Selected recovery probes exclude many concurrency and production conditions, and classification checks do not establish reduced harm."
+  },
+  {
+    "title": "Principles of Mixed-Initiative User Interfaces",
+    "url": "https://www.microsoft.com/en-us/research/publication/principles-mixed-initiative-user-interfaces/",
+    "sourceType": "paper",
+    "year": 1999,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "An early HCI account of how to combine automated assistance with direct user control, covering uncertainty about intent, interruption timing, explicit invocation and termination, and refining a partially correct result. It gives approval and recovery design a history that predates language models.",
+    "limitations": "A CHI design paper illustrated through the LookOut scheduling prototype, with no evaluation of current language-model agents or evidence that its proposed principles transfer unchanged to them."
+  },
+  {
+    "title": "Guidelines for Human-AI Interaction",
+    "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+    "sourceType": "paper",
+    "year": 2019,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Synthesises 18 interaction guidelines across initial use, ongoing interaction, errors and adaptation, including setting expectations, supporting correction and providing global controls. Its practitioner evaluation offers a grounded starting point for designing the human side of agent workflows.",
+    "limitations": "The study assessed the relevance and clarity of guidelines using 49 practitioners and 20 AI products. It predates tool-using language-model agents and does not establish that applying the guidelines improves their task success."
+  },
+  {
+    "title": "Ironies of Automation",
+    "url": "https://tc.ifac-control.org/4/1/newsletter/ironies-of-automation/view",
+    "sourceType": "paper",
+    "year": 1983,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Explains why automating routine work can leave a human responsible for rare failures while reducing the practice and process knowledge needed to recover. This supplies a useful foundation for testing whether an agent handoff gives an operator enough state, feedback and preparation to resume work.",
+    "limitations": "A short analysis of industrial process control published in Automatica. Applying its arguments to software-agent supervision is an interpretation, and the paper contains no language-model experiments."
+  },
+  {
+    "title": "Planning for Natural Language Failures with the AI Playbook",
+    "url": "https://www.microsoft.com/en-us/research/publication/planning-for-natural-language-failures-with-the-ai-playbook/",
+    "sourceType": "paper",
+    "year": 2021,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Studies why teams prototype ideal interactions while missing failure scenarios, then introduces a playbook for discussing language-system failures before deployment. Its scenario method can help AX teams specify misunderstandings, recovery routes and escalation cases before building a live agent workflow.",
+    "limitations": "A CHI paper informed by interviews with 12 practitioners at one large technology company. Its evaluation concerns prototyping and communication, and does not establish improved reliability for deployed agent systems."
+  },
+  {
+    "title": "Timeouts, Retries, and Backoff with Jitter",
+    "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "sourceType": "documentation",
+    "year": 2019,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Explains timeout selection, retry amplification across layers, bounded backoff and jitter, and why a timed-out operation may already have taken effect. It gives agent-tool designers practical material for specifying retry ownership and avoiding duplicate side effects.",
+    "limitations": "Vendor engineering guidance from Amazon, first published in 2019 and now redirected to AWS Builder Center. Its examples concern service clients, and an agent workflow still needs its own cancellation, deadline and outcome checks."
+  },
+  {
+    "title": "Making retries safe with idempotent APIs",
+    "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "sourceType": "documentation",
+    "year": 2021,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Explains caller-provided request identifiers, semantically equivalent retry responses, atomic recording of mutations, late requests and token reuse with changed intent. It helps tool designers specify what an agent can safely retry when a timeout leaves the outcome unknown.",
+    "limitations": "Amazon engineering guidance illustrated through EC2. Retention periods and mismatch responses depend on each API contract, and an idempotency token alone does not guarantee that an arbitrary tool implementation avoids duplicate effects."
+  },
+  {
+    "title": "Avoiding fallback in distributed systems",
+    "url": "https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/",
+    "sourceType": "documentation",
+    "year": 2019,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Describes how rarely exercised recovery branches can amplify load, hide defects and spread an outage, then discusses alternatives and regularly exercised failover. It offers an operational basis for testing an agent workflow's fallback path under the same degraded conditions that trigger it.",
+    "limitations": "Amazon operational experience concerning distributed services. It does not establish a universal prohibition on fallback, evaluate agent handoffs or prove that switching to another model or tool preserves the original task's requirements."
+  },
+  {
+    "title": "Managing Incidents",
+    "url": "https://sre.google/sre-book/managing-incidents/",
+    "sourceType": "documentation",
+    "year": 2016,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Specifies incident roles, a live state document, coordinated changes and an explicit handoff acknowledged by the incoming owner. These practices give agent escalation designers concrete questions about who now owns recovery, what state transfers and when responsibility has actually changed.",
+    "limitations": "A chapter from Google's SRE book about human incident response. Its application to an agent takeover is an interpretation, and it does not define a machine handoff protocol or evaluate an automated escalation system."
+  },
+  {
+    "title": "Errors + Graceful Failure",
+    "url": "https://pair.withgoogle.com/guidebook-v2/chapter/errors-failing/",
+    "sourceType": "documentation",
+    "year": 2021,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Distinguishes user expectations, context errors and failures that users cannot recognise, then explains feedback, actionable errors and returning control. Its takeover guidance asks whether the person has the situation awareness, next step and instructions needed to continue after the AI stops.",
+    "limitations": "Google PAIR design guidance in the guidebook edition updated in May 2021, following its 2019 launch. Many underlying product studies are proprietary, and the chapter does not measure recovery performance for modern tool-using agents."
+  },
+  {
+    "title": "Thread Control (WhatsApp Cloud API)",
+    "url": "https://developers.facebook.com/documentation/meta-business-agent/reference/operate/thread-control-cloud-api",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Distinguishes passing a conversation to a chosen responder, taking over as an escalation partner and releasing to idle. The recipient of each event gives teams a way to check a transfer.",
+    "limitations": "Meta vendor contract for WhatsApp. Thread ownership alone gives no evidence that a person read the conversation or resolved the request."
+  },
+  {
+    "title": "Temporal policies",
+    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-temporal.html",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Documents session-history authorisation for prior approvals, action counts and cumulative limits, with observation and enforcement modes that make multi-step control conditions explicit outside agent code.",
+    "limitations": "Requires caller-supplied session identifiers and propagated workload tokens. Cross-account or cross-Region chains are unsupported, and policy updates invalidate active temporal sessions."
+  },
+  {
+    "title": "Control Room",
+    "url": "https://openai.com/index/control-room/",
+    "sourceType": "essay",
+    "year": null,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "Describes central job registration and inference-layer authorisation checks that let operators stop model output independently of changing workload code, with fail-closed behaviour during service failure.",
+    "limitations": "Vendor description of internal research infrastructure. Stopping inference leaves workload processes alive, and the reported 35-second response bound is specific to that implementation."
+  },
+  {
+    "title": "Are We There Yet? Assessing Computer-Use Agents for Blind Users' Accessible Interaction with Desktop Applications",
+    "url": "https://aclanthology.org/2026.emnlp-main.1763/",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Human control, approval and recovery",
+    "whyItMatters": "An EMNLP study follows blind screen-reader users during everyday desktop work, then replays their commands across computer-use models. Trace analysis and interviews connect execution failures to needs for explanations, situated help, user control and learning beyond complete task automation.",
+    "limitations": "Eight participants, English-language tasks and a Windows prototype limit transfer to other access needs, languages and operating systems. Only one model was deployed in the diary study. Other models were replayed, and attempted tasks exclude work participants chose not to delegate."
   },
   {
     "title": "Exposed by Design: A Dynamic Security Assessment of Internet-Facing MCP Servers at Scale",
@@ -2302,6 +3255,51 @@
     "limitations": "An incident account from one organisation, whose attribution to a specific operator is stated as the Foundation's belief rather than independently verified, and it found no evidence of compromise."
   },
   {
+    "title": "Google's Approach for Secure AI Agents: An Introduction",
+    "url": "https://research.google/pubs/an-introduction-to-googles-approach-for-secure-ai-agents/",
+    "sourceType": "paper",
+    "year": 2025,
+    "section": "Security for agent-facing surfaces",
+    "whyItMatters": "Sets out an industrial security framework built around human controllers, limited agent powers and observable actions, combining deterministic controls with model-based defences. It gives teams a concise set of questions for reviewing a tool gateway or an agent deployment.",
+    "limitations": "A May 2025 Google whitepaper describing an aspirational approach. It supplies design principles rather than a conformance standard or independent evidence that the proposed combination prevents agent compromise."
+  },
+  {
+    "title": "Gemini agent: Safety defenses, deterministic guardrails, and governance controls",
+    "url": "https://services.google.com/fh/files/misc/gemini_agent_governance_whitepaper.pdf",
+    "sourceType": "paper",
+    "year": null,
+    "section": "Security for agent-facing surfaces",
+    "whyItMatters": "Describes a vendor architecture spanning persistent agent identity, scoped short-lived credentials, sensitive-action approvals and customer audit records, giving teams concrete governance boundaries to inspect.",
+    "limitations": "Vendor architecture material without independent effectiveness measurements. The PDF states no publication date, and associated features have separate rollout stages."
+  },
+  {
+    "title": "Semantic governance policies overview",
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/semantic-governance-overview",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Security for agent-facing surfaces",
+    "whyItMatters": "Documents a gateway policy layer that evaluates proposed tool calls against user intent and natural language constraints, including structured denials and the interaction with baseline access controls.",
+    "limitations": "LLM verdicts can be wrong, streamed model responses are unsupported, and denial rationales can expose policy details unless their presentation is controlled."
+  },
+  {
+    "title": "Configure Global Secure Access MCP firewall to secure MCP traffic (preview)",
+    "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-configure-mcp-firewall",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Security for agent-facing surfaces",
+    "whyItMatters": "Provides configuration and verification steps for identity-aware policies over remote MCP servers, primitives, methods and protocol versions, with examples that confirm decisions in traffic logs.",
+    "limitations": "Preview requires licensed Global Secure Access routing and TLS inspection. Local servers, stdio traffic and JSON-RPC batches are outside the documented inspection coverage."
+  },
+  {
+    "title": "Technical Guidelines for AI Agent Containment",
+    "url": "https://ised-isde.canada.ca/site/ised/en/technical-guidelines-ai-agent-containment",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Security for agent-facing surfaces",
+    "whyItMatters": "Combines least privilege, externally enforced controls, verifiable stopping, tamper-evident logs and human operating procedures into a risk-calibrated containment framework for agent deployment and evaluation.",
+    "limitations": "The most restrictive posture targets high-risk cyber-capable model testing. Measures require contextual risk assessment, and the guidelines provide no guarantee of complete containment."
+  },
+  {
     "title": "Semantic conventions for GenAI agent and framework spans (OpenTelemetry)",
     "url": "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md",
     "sourceType": "specification",
@@ -2336,6 +3334,60 @@
     "section": "Observability and traces",
     "whyItMatters": "Proposes a minimum set of per-run signals (tool and schema versions, redacted arguments, approval status, a compact record of what entered context, cost roll-ups) and a small failure taxonomy such as wrong tool or wrong input, and points to the MCP 2026-07-28 trace context keys. It gives teams a concrete starting point before choosing tracing tools.",
     "limitations": "An advisory foundation blog post whose context record and failure taxonomy are proposals, not standards, and it mentions a project connected with its contributors."
+  },
+  {
+    "title": "Session replay for browser agents (Laminar)",
+    "url": "https://laminar.sh/docs/tracing/browser-agent-observability",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Observability and traces",
+    "whyItMatters": "Documents synchronising browser-session recordings with LLM, tool and automation spans, plus configurable input masking. This adds a visual debugging pattern to trace-only observability when a failed run depends on what the browser displayed.",
+    "limitations": "Vendor documentation for supported integrations, with hosted and self-hosted operation. Recording and masking configuration require verification on the actual application, and a replay does not independently prove that the task's intended state was achieved."
+  },
+  {
+    "title": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
+    "url": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
+    "sourceType": "paper",
+    "year": 2010,
+    "section": "Observability and traces",
+    "whyItMatters": "Describes production tracing across service boundaries using trace structure, shared instrumentation and sampling. It gives the distributed-systems background for connecting an agent run to downstream tool calls and for recognising that sampled traces can miss individual failures.",
+    "limitations": "A Google technical report about conventional distributed services. It predates language-model agents and supplies neither current semantic conventions nor rules for handling prompt, tool-result or user-data privacy in agent traces."
+  },
+  {
+    "title": "Effective Troubleshooting",
+    "url": "https://sre.google/sre-book/effective-troubleshooting/",
+    "sourceType": "documentation",
+    "year": 2016,
+    "section": "Observability and traces",
+    "whyItMatters": "Connects problem reports, telemetry, system knowledge and controlled tests in a hypothesis-driven diagnosis process. It helps teams design agent failure reports that preserve expected behaviour, observed behaviour and reproducible evidence, rather than relying on a plausible explanation generated after the event.",
+    "limitations": "Google SRE practice for distributed systems, illustrated with a service example. It provides no agent-specific trace schema or validated method for determining whether an agent's own diagnosis is correct."
+  },
+  {
+    "title": "Trace Context Level 1",
+    "url": "https://www.w3.org/TR/2021/REC-trace-context-1-20211123/",
+    "sourceType": "specification",
+    "year": 2021,
+    "section": "Observability and traces",
+    "whyItMatters": "Standardises traceparent and tracestate headers and their processing so traces can cross service and vendor boundaries. It supplies the transport foundation for correlating an agent run with downstream tool requests, including rules for invalid headers and considerations at trust boundaries.",
+    "limitations": "The frozen W3C Recommendation of 23 November 2021. It defines HTTP trace propagation, not agent span semantics, trace storage or task evaluation, and warns about sensitive information, request correlation and malicious tracing headers."
+  },
+  {
+    "title": "Tool Call Insights (Meta Business Agent)",
+    "url": "https://developers.facebook.com/documentation/meta-business-agent/reference/insights/tool-call-insights",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Observability and traces",
+    "whyItMatters": "Documents a production reporting interface for separating tool use across conversations from latency, errors and timeouts when investigating a drop in successful replies.",
+    "limitations": "Meta reports only tools the business supplies. Daily aggregation can leave the newest figures incomplete and hides the sequence of a particular handoff."
+  },
+  {
+    "title": "Agent Anomaly Detection overview",
+    "url": "https://docs.cloud.google.com/gemini/platform/agent-anomalies-overview",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Observability and traces",
+    "whyItMatters": "Explains asynchronous agent oversight from OpenTelemetry logs and execution traces, combining built-in detectors, custom session filters and security findings for investigation of live workflows.",
+    "limitations": "The current documentation still labels access as allowlisted preview despite a GA rollout announcement. Asynchronous detection does not itself establish pre-action blocking."
   },
   {
     "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
@@ -2538,6 +3590,166 @@
     "limitations": "Preprint whose task inventory and headline figures changed across four versions; the tasks are expertise-heavy and may not represent the product-usage skills vendors ship."
   },
   {
+    "title": "WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents",
+    "url": "https://arxiv.org/abs/2612.02298",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Builds cross-site browser tasks with explicit evidence dependencies and grades delivered artefacts, execution process and final answers separately, making unsupported shortcuts visible when an answer happens to look correct.",
+    "limitations": "A preprint whose audited live-web set has 100 English tasks without authenticated or purchase flows. Website changes and model sampling affect repeatability, and grading includes model judges."
+  },
+  {
+    "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+    "url": "https://arxiv.org/abs/2611.37957",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Combines cross-service tool use, missing user information, behavioural instructions and multiple agent harnesses, helping evaluators test whether an agent recognises when it needs clarification before acting.",
+    "limitations": "A preprint using simulated service implementations with partial API coverage and a deliberately reticent simulated user. Live outages, authentication and service-specific behaviour are incompletely represented."
+  },
+  {
+    "title": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+    "url": "https://arxiv.org/abs/2612.01881",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Grades database invariants after ambiguous timeouts and concurrent updates, giving teams concrete scenarios for testing duplicate writes, stale records and recovery beyond a successful tool response.",
+    "limitations": "A preprint built on single-node PostgreSQL and simulated service boundaries. Some stress tasks are private, and observed guardrail results do not establish safety for distributed production systems."
+  },
+  {
+    "title": "BankGateBench: A Regulation-Grounded Benchmark for Human Escalation in Banking Agents",
+    "url": "https://arxiv.org/abs/2612.04538",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Converts stated policies into executable scenario labels and evaluates related case sets together, providing a design for measuring both missed escalation and unnecessary requests for human review.",
+    "limitations": "A preprint with synthetic single-step scenarios and three models from two providers. Its banking rulebook is an experimental artefact and requires separate legal and deployment review before operational use."
+  },
+  {
+    "title": "FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design",
+    "url": "https://arxiv.org/abs/2611.32321",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Evaluates editable designs made through a professional design-tool interface using explicit quality criteria and blinded designer comparisons, extending agent evaluation beyond whether a sequence of tool calls runs.",
+    "limitations": "A preprint with 84 tasks in one Figma agent setup. Rubric agreement with designers is incomplete, and design quality on these files does not establish usability with end users or transfer to other tools."
+  },
+  {
+    "title": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents",
+    "url": "https://arxiv.org/abs/2612.16826",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Provides Brazilian Portuguese evidence-chain tasks, deterministic numeric grading and an offline snapshot, making a useful reference for isolating retrieval, answer verification and search-backend variability.",
+    "limitations": "A preprint with 120 numeric tasks from narrow source families. Frontier scores are already near saturation, and its closed snapshot omits live outages, empty results and graphical browser interaction."
+  },
+  {
+    "title": "Cooperation Bench: Tools Are Easy, People Are Hard",
+    "url": "https://arxiv.org/abs/2612.15271",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Tests whether a workplace agent asks the right colleague, waits for authority and informs affected people while messages arrive, expanding evaluation from tool execution to coordination with others.",
+    "limitations": "A preprint set in one simulated company with model-driven colleagues and a partially private task set. Three repetitions and one primary judge limit reliability estimates, while real-time serving speed affects the timeline."
+  },
+  {
+    "title": "AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents",
+    "url": "https://arxiv.org/abs/2407.18901",
+    "sourceType": "paper",
+    "year": 2024,
+    "section": "Evaluation",
+    "whyItMatters": "Provides simulated everyday applications and tasks scored through changes in database state, including checks for collateral changes. It is a useful example of accepting multiple valid execution paths while evaluating whether an agent achieved the requested outcome and preserved unrelated state.",
+    "limitations": "An ACL 2024 paper using nine simulated applications and a particular API execution environment. It supports controlled experiments, while real services introduce authentication, network failures and behaviour beyond the simulator.",
+    "subsection": "Benchmarks"
+  },
+  {
+    "title": "WorkArena: How Capable Are Web Agents at Solving Common Knowledge Work Tasks?",
+    "url": "https://arxiv.org/abs/2403.07718",
+    "sourceType": "paper",
+    "year": 2024,
+    "section": "Evaluation",
+    "whyItMatters": "Introduces enterprise browser tasks on ServiceNow and examines how observation and action choices affect performance. It adds an original task suite behind the later BrowserGym ecosystem entry, including forms, lists, knowledge lookup and other common administrative workflows.",
+    "limitations": "The study centres on one enterprise platform, and its hosted tasks depend on ServiceNow developer instances. Scores from its 2024 models and interface configuration do not establish current performance across enterprise applications.",
+    "subsection": "Benchmarks"
+  },
+  {
+    "title": "GAIA: A Benchmark for General AI Assistants",
+    "url": "https://arxiv.org/abs/2311.12983",
+    "sourceType": "paper",
+    "year": 2023,
+    "section": "Evaluation",
+    "whyItMatters": "Combines browsing, files, multimodal inputs and reasoning in questions with short verifiable answers. It gives practitioners an early example of testing complete information-seeking tasks and documenting the tools needed to solve them.",
+    "limitations": "First released as a 2023 preprint and presented at ICLR 2024. Answer matching does not measure side effects, permission compliance or interactive user satisfaction, and changing web content can affect reproducibility.",
+    "subsection": "Benchmarks"
+  },
+  {
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "url": "https://arxiv.org/abs/2310.06770",
+    "sourceType": "paper",
+    "year": 2023,
+    "section": "Evaluation",
+    "whyItMatters": "Builds coding tasks from real repository issues and merged fixes, then evaluates generated patches with both previously failing and previously passing tests. It supplies a foundational example of checking an agent change against an executable goal and regression constraints.",
+    "limitations": "First released in 2023 and published at ICLR 2024, with later revisions and benchmark variants. The original Python repository set and test coverage limit what a passing patch establishes, and results require the exact dataset and harness version.",
+    "subsection": "Benchmarks"
+  },
+  {
+    "title": "API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs",
+    "url": "https://arxiv.org/abs/2304.08244",
+    "sourceType": "paper",
+    "year": 2023,
+    "section": "Evaluation",
+    "whyItMatters": "Separates known-tool calling, tool retrieval and multi-step planning in a runnable API environment. This makes it a useful historical reference for distinguishing a discovery problem from an argument-construction or sequencing problem when evaluating an agent-facing API.",
+    "limitations": "An EMNLP 2023 benchmark with a bounded implemented API pool and frozen responses for external-information tools. Its synthetic interactions and scoring do not reproduce the reliability or permission constraints of live integrations.",
+    "subsection": "Benchmarks"
+  },
+  {
+    "title": "Visa Agentic Commerce Benchmark",
+    "url": "https://arxiv.org/abs/2612.03215",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Defines shopping episodes with incomplete customer requirements, a controlled market and decision scoring that requires an agent to establish the facts supporting its selected offer or refusal.",
+    "limitations": "A vendor-authored preprint describing a benchmark design. The first release ends at informed selection and defers checkout and post-purchase evaluation."
+  },
+  {
+    "title": "Can Browser Agents Detect Accessibility Issues? An Interaction-Aware Benchmark for Web Accessibility Testing",
+    "url": "https://arxiv.org/abs/2611.35506",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Defines executable accessibility checks with explicit page states, targets and human-reviewed issue labels. Includes repaired no-issue controls, so teams can measure false reports as well as defect detection instead of treating plausible browser-agent findings as verified accessibility problems.",
+    "limitations": "Preprint covering selected checks on four WebArena applications with one main browser-agent harness. Labels apply to the specified state and target. The benchmark neither audits complete WCAG conformance nor establishes usability for disabled people."
+  },
+  {
+    "title": "CocoonBench: Can Multilingual Search Agents Escape Language Information Cocoons?",
+    "url": "https://arxiv.org/abs/2611.30727",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Constructs search tasks with audited cross-language evidence requirements and compares matched prompt languages. Separates entering a language, recovering the required evidence path and using the answer, helping diagnose why nominally multilingual agents miss information outside their initial language.",
+    "limitations": "Preprint whose language-necessity certificates depend on a frozen Wikidata-derived lexical inventory. They do not prove that the same evidence is unavailable elsewhere on the live web, and graph-generated questions do not represent every multilingual search task."
+  },
+  {
+    "title": "LoWAgent: A Low-Resource Multilingual Benchmark for Web Agents",
+    "url": "https://arxiv.org/abs/2610.27205",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Benchmarks",
+    "whyItMatters": "Provides matched interactive websites and tasks in English, Hindi, Bengali, Urdu and Amharic, including local scripts and interface disruptions. Helps test whether a web workflow transfers across languages while preserving the same underlying task and application state.",
+    "limitations": "Preprint using six constructed websites and five languages. Localisation is model-assisted with native-speaker review. Matched benchmark variants do not capture all regional services, natural user requests, assistive technology or the diversity of low-resource languages."
+  },
+  {
     "title": "METR Task Standard",
     "url": "https://github.com/METR/task-standard",
     "sourceType": "specification",
@@ -2606,6 +3818,26 @@
     "subsection": "Evaluation tooling",
     "whyItMatters": "An open-source platform for evaluating how agents use a product on real tasks, with reusable success criteria, live run tracking and inspectable evidence through a portal or CLI. It is one of the few evaluation tools built specifically around agent experience rather than model capability.",
     "limitations": "Vendor-maintained project labelled a research preview, with no independent evidence yet on how well its results track real agent outcomes."
+  },
+  {
+    "title": "Gauge CLI guide",
+    "url": "https://docs.withgauge.com/agents/guides/cli",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Evaluation",
+    "subsection": "Evaluation tooling",
+    "whyItMatters": "Documents running coding agents against proposed documentation, skills, packages and web fixtures, then inspecting sessions and comparing revisions. Local Docker execution and hosted execution are distinguished, giving product teams a concrete before-and-after AX evaluation workflow.",
+    "limitations": "Vendor evaluation tooling with agent-judged local sessions. Hosted API and MCP tests require a paid service, supported agents differ by backend, and results depend on the chosen tasks, criteria, agents and models rather than establishing general product quality."
+  },
+  {
+    "title": "Test your agent (Meta Business Agent)",
+    "url": "https://developers.facebook.com/documentation/meta-business-agent/test-your-agent",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Evaluation",
+    "subsection": "Evaluation tooling",
+    "whyItMatters": "Separates synchronous test turns, simulated conversations and restricted live trials, with examples of checking message components, connector failures and the handover events a responder actually receives.",
+    "limitations": "Meta vendor guidance. Simulated turns exercise the agent pipeline but cannot verify WhatsApp delivery or ownership in the live inbox."
   },
   {
     "title": "Benchmarking the Benchmarks: A Validity Audit of Tool-Calling Evaluation",
@@ -2768,6 +4000,56 @@
     "limitations": "Traces come from research frameworks and earlier model generations, and the LLM annotator approximates rather than replaces human labels."
   },
   {
+    "title": "Harness Tax for GUI Agents",
+    "url": "https://arxiv.org/abs/2611.36377",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Methodology and validity",
+    "whyItMatters": "Varies action schemas, response formats and retained history while keeping desktop tasks fixed, providing a practical design for testing whether an apparent model advantage survives a different agent harness.",
+    "limitations": "A preprint using a 55-task OSWorld subset and eight models. Interface changes bundle several design choices, and the proposed aggregate index depends on how configurations are weighted."
+  },
+  {
+    "title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks",
+    "url": "https://arxiv.org/abs/2612.06911",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Methodology and validity",
+    "whyItMatters": "Pairs controlled harness changes with rerun baselines and measures grounding, verification and recovery alongside task success, providing an audit procedure for discovering reliability failures hidden by a final score.",
+    "limitations": "A preprint centred on deterministic read-only tool lookups. Some injected faults are deliberately severe, behavioural coding lacks human validation, and persistent memory and write-side recovery are outside its scope."
+  },
+  {
+    "title": "DevEx is for Humans, AX is for Agents: Measuring Context Health in Agentic Software Work",
+    "url": "https://arxiv.org/abs/2611.33480",
+    "sourceType": "paper",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Methodology and validity",
+    "whyItMatters": "Operationalises clarity, actionability, fidelity and efficiency as transcript-based context-health ratings, combining survey evidence, pilot sessions and deliberate context defects.",
+    "limitations": "Vendor-authored preprint evaluating a proprietary rubric with limited independent validation and a single exploratory scenario. Security and the benefits of the feedback loop remain unvalidated."
+  },
+  {
+    "title": "Stripe evals: Measuring real-world coding agent performance",
+    "url": "https://stripe.dev/blog/stripe-integration-evals-methodology",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Methodology and validity",
+    "whyItMatters": "Documents integration evals with simulated developer follow-ups, hidden requirements and paired plugin conditions, distinguishing criterion scores from strict task success.",
+    "limitations": "Vendor benchmark of Stripe integration guidance and generated artefacts. It does not execute integrations, so plausible non-functional code can pass, and timed-out runs are excluded from scores."
+  },
+  {
+    "title": "How we measure Netlify’s Agent Experience with AXIS",
+    "url": "https://www.netlify.com/blog/how-we-measure-netlify-agent-experience/",
+    "sourceType": "essay",
+    "year": 2026,
+    "section": "Evaluation",
+    "subsection": "Methodology and validity",
+    "whyItMatters": "Reports scenario comparisons with and without agent skills and proposes a documentation-to-context verification pipeline, illustrating how AX measurements can guide product work.",
+    "limitations": "Small vendor self-evaluation using AXIS scores with unclear repetition. A table contradicts the universal time and cost reduction claim, and the proposed pipeline was still at RFC stage."
+  },
+  {
     "title": "Is Your Site Agent-Ready?",
     "url": "https://isitagentready.com/",
     "sourceType": "tool",
@@ -2847,6 +4129,78 @@
     "section": "Readiness instruments",
     "whyItMatters": "An open-source linter for MCP server tool catalogues. It scores descriptions, schema design, naming, token cost and consistency, gives a concrete fix for each finding and can gate CI. An optional live mode asks a model to pick tools and fill arguments for synthesised tasks, including out-of-scope tasks the model should refuse. The author's accompanying scan of 36 public servers (tengli.dev, July 2026) found that undocumented parameters were the most common failure.",
     "limitations": "A personal project whose rules and weights are the author's own. The only check of static scores against model behaviour is a small calibration (four servers, one model) that measures single-step tool selection, not task success. It is unrelated to the similarly named mcpgrade.dev security grader."
+  },
+  {
+    "title": "Search generative AI control (Google Search Console)",
+    "url": "https://support.google.com/webmasters/answer/16908024?hl=en",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Search visibility and publisher controls",
+    "whyItMatters": "Documents the property-level choice to include or exclude site links and content from specified Search generative AI features, including inheritance between parent and child properties.",
+    "limitations": "Google vendor documentation for specified Search features. This control is separate from training preferences, and eligibility does not establish ranking or traffic."
+  },
+  {
+    "title": "Generative AI performance report (Google Search)",
+    "url": "https://support.google.com/webmasters/answer/16984139?hl=en",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Search visibility and publisher controls",
+    "whyItMatters": "Defines clicks, impressions, CTR, dimensions and export behaviour for AI Overviews and AI Mode, giving publishers a documented measurement surface for these search experiences.",
+    "limitations": "Google vendor reporting excludes Gemini app and Search Labs data. Insufficient impressions can hide the report, and aggregation differences can change totals."
+  },
+  {
+    "title": "Build your audience and measure performance with new Search updates",
+    "url": "https://blog.google/products-and-platforms/products/search/discovery-updates-insights/",
+    "sourceType": "documentation",
+    "year": 2026,
+    "section": "Search visibility and publisher controls",
+    "whyItMatters": "A dated primary record of Google's December reporting changes, including AI clicks and CTR, query groups, impression share and measurement across web, social and video properties.",
+    "limitations": "A vendor rollout announcement. Some reporting was due over subsequent weeks, and its aggregate traffic claims do not establish outcomes for an individual publisher."
+  },
+  {
+    "title": "AI Performance in Bing Webmaster Tools",
+    "url": "https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Search visibility and publisher controls",
+    "whyItMatters": "Defines visible citations, grounding queries, page mappings and exports across supported Microsoft and partner AI experiences, with explicit sampling and interpretation guidance.",
+    "limitations": "Microsoft vendor telemetry covers supported experiences and sampled aggregate activity. Citation counts do not measure visits, rankings or the cause of a change."
+  },
+  {
+    "title": "Overview of OpenAI Crawlers",
+    "url": "https://developers.openai.com/api/docs/bots",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Search visibility and publisher controls",
+    "whyItMatters": "Separates OAI-SearchBot, GPTBot and ChatGPT-User purposes and controls, and links their published IP ranges so publishers can distinguish search discovery, training collection and user fetches.",
+    "limitations": "OpenAI vendor documentation describes its own operators. User-initiated requests may fall outside robots.txt rules, and allowing search crawling does not guarantee citation."
+  },
+  {
+    "title": "Anthropic crawlers and website owner controls",
+    "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Search visibility and publisher controls",
+    "whyItMatters": "Explains ClaudeBot, Claude-SearchBot and Claude-User separately, their robots.txt preferences, and how directly named training crawler rules interact with general training preferences.",
+    "limitations": "Anthropic vendor policy for its crawlers and fetchers. Hosted browser agents have separate documentation, and access permission does not establish search visibility."
+  },
+  {
+    "title": "Perplexity Crawlers",
+    "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Search visibility and publisher controls",
+    "whyItMatters": "Distinguishes PerplexityBot search discovery from Perplexity-User retrieval, and documents WAF rules that combine each bot's User-Agent with its own published IP ranges.",
+    "limitations": "Perplexity vendor guidance says its user-directed fetcher generally ignores robots.txt. The documented access configuration does not prove actual behaviour or ranking outcomes."
+  },
+  {
+    "title": "IndexNow technical documentation",
+    "url": "https://www.indexnow.org/documentation",
+    "sourceType": "specification",
+    "year": null,
+    "section": "Search visibility and publisher controls",
+    "whyItMatters": "Documents single and batch URL-change notifications and hosted-key ownership verification, providing an explicit distribution mechanism for changed pages to participating search engines.",
+    "limitations": "A successful HTTP response acknowledges receipt of URLs. It does not establish crawling, indexing, citation or ranking, and participation is engine-specific."
   },
   {
     "title": "GEO: Generative Engine Optimization",
