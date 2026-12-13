@@ -2,7 +2,7 @@
 
 **In one line:** an open, date-versioned protocol through which an AI application discovers and calls tools, reads resources and fetches prompts from external servers, and the most common way products expose actions to agents today.
 
-**Last reviewed:** 2026-11-20
+**Last reviewed:** 2026-11-20. Practical guide links added 2026-12-13.
 
 ## What it is
 
@@ -90,6 +90,7 @@ Most of the evidence above is single-team preprints from 2026; treat it as hypot
 
 ## Related pages
 
+- [Publish an MCP server](../guides/publish-an-mcp-server.md)
 - [Tool design](../concepts/tool-design.md)
 - [Tool selection at scale](../concepts/tool-selection-at-scale.md)
 - [Human approval and control](../concepts/human-approval-and-control.md)

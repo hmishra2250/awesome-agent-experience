@@ -2,7 +2,7 @@
 
 **In one line:** Knowing which agent is calling, who operates it, on whose behalf it acts and what it may do for this task, and checking all four at every boundary rather than once at sign-in.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-13 for the W3C draft references, 2026-11-20 for the remaining sources.
 
 ## What it is
 
@@ -13,7 +13,7 @@ Agent identity and authorisation answers four separate questions that are often 
 - **Delegation:** which person or organisation authorised the work, and with what scope and duration.
 - **Per-action authorisation:** whether this specific call, on this resource, is within what the agent, the delegating person and the task jointly allow.
 
-The classic failure is the **confused deputy**: a program that holds broad authority is steered, by a less privileged requester or by injected content, into using that authority on their behalf. Agents are unusually exposed to it because they hold ambient credentials and take instructions from text they did not write. The W3C TAG's draft finding on agentic browsing describes a browsing agent as a confused deputy for exactly this reason (opinion, [TAG Draft Finding](https://w3ctag.github.io/agentic-browsing-finding/), 27 October 2026).
+The classic failure is the **confused deputy**: a program that holds broad authority is steered, by a less privileged requester or by injected content, into using that authority on their behalf. Agents are unusually exposed to it because they hold ambient credentials and take instructions from text they did not write. The W3C TAG's draft finding on agentic browsing describes a browsing agent as a confused deputy for exactly this reason (opinion, [TAG Draft Finding](https://w3ctag.github.io/agentic-browsing-finding/), 30 November 2026).
 
 ## Why it matters for agents
 

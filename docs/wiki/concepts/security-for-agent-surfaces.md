@@ -2,7 +2,7 @@
 
 **In one line:** Everything an agent reads (pages, documents, tool descriptions, tool results, skills) can carry instructions, so the defences with the strongest evidence limit what an agent can do after reading untrusted text rather than trying to recognise bad text.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-13 for the W3C draft references, 2026-11-20 for the remaining sources.
 
 ## What it is
 
@@ -12,7 +12,7 @@ An agent-facing surface is anything an agent reads or calls: a web page, an `llm
 - **Tool and skill supply chain.** MCP servers, skills and plugins are code and instructions that an agent installs and trusts, with the usual risks of a package ecosystem plus the ability to steer the model.
 - **Execution and authority.** Whatever the agent can reach (shell, network, credentials, other origins) sets the damage a successful injection can do.
 
-The W3C TAG summarises the core risk with Simon Willison's "lethal trifecta": access to private data, exposure to untrusted content and a way to communicate externally. Its draft finding argues that agentic browsers combine all three and that cross-origin protections must be enforced mechanically, not left to the model's judgement (opinion, [TAG Draft Finding, 27 October 2026](https://w3ctag.github.io/agentic-browsing-finding/)).
+The W3C TAG summarises the core risk with Simon Willison's "lethal trifecta": access to private data, exposure to untrusted content and a way to communicate externally. Its draft finding argues that agentic browsers combine all three and that cross-origin protections must be enforced mechanically, not left to the model's judgement (opinion, [TAG Draft Finding, 30 November 2026](https://w3ctag.github.io/agentic-browsing-finding/)).
 
 ## Why it matters for agents
 

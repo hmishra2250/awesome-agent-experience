@@ -2,7 +2,7 @@
 
 In one line: a set of plain, sourced explainer pages for people who want to understand and practise agent experience (AX), built on top of the [Awesome Agent Experience](../../README.md) curated list.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-13
 
 ## What this wiki is
 
@@ -32,6 +32,7 @@ Two rules keep the two in step:
 - **Want a structured course?** Follow the [Learning path](learning-path.md): ten modules from foundations to operations, each with readings, an exercise and a self-check.
 - **Looking up a term?** Use the [Glossary](glossary.md).
 - **Tracking a standard?** Use the [Standards tracker](standards-tracker.md), which records steward, status and last check date for each protocol and draft.
+- **Shipping a product?** Use the [practical guides](#practical-guides) to publish it, test it and measure what changes.
 
 ## Page map
 
@@ -44,6 +45,18 @@ Two rules keep the two in step:
 | [Learning path](learning-path.md) | A self-paced course in ten modules with readings, exercises and self-checks. |
 | [Glossary](glossary.md) | Short definitions of the terms used across the wiki and the list. |
 | [Standards tracker](standards-tracker.md) | One table of the protocols, specifications and drafts that matter for AX, with steward, status and date checked. |
+
+### Practical guides
+
+| Guide | What you will do |
+| --- | --- |
+| [Ship a CLI](guides/ship-an-agent-cli.md) | Build a local tool, check JSON and exit codes, install the tarball and choose a release channel. |
+| [Distribute a skill](guides/distribute-a-skill.md) | Package a workflow for Codex, Claude Code and Copilot. Test explicit invocation and automatic selection. |
+| [Publish an MCP server](guides/publish-an-mcp-server.md) | Verify a namespace, publish metadata, test the endpoint and prepare separate client directory submissions. |
+| [Improve search and AI visibility](guides/search-and-ai-visibility.md) | Diagnose crawl and index issues, inspect publisher controls and compare citations, clicks and outcomes. |
+| [List products for shopping agents](guides/product-discovery.md) | Register merchant channels and keep feeds, structured data and the live offer in sync. |
+| [Test WhatsApp handoffs](guides/whatsapp-handoffs.md) | Check eligibility, rehearse escalation with invited testers and verify who owns the conversation. |
+| [Measure agent choice](guides/measure-agent-choice.md) | Compare unprompted selection with successful use, including failure cases and a sample scorecard. |
 
 ### Concepts
 
@@ -103,6 +116,8 @@ Contributions are welcome, including corrections and removals. A shorter accurat
 8. Common mistakes.
 9. Sources and further reading.
 10. Related pages.
+
+Practical guides in `guides/` follow a worked task. Include prerequisites, evidence for each step, a way to check the result and a failure case. Identify illustrative data and distinguish local tests from publishing or changing a live service.
 
 Aim for 600 to 1,400 words. The top-level pages (this one, Getting started, the Learning path, the Glossary and the Standards tracker) may use their own shape.
 

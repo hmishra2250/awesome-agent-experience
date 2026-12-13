@@ -2,7 +2,7 @@
 
 **In one line:** Context engineering is deciding what enters an agent's context window, when and at what cost. For a product team it becomes a narrower question: what do your tools, documents and responses put into someone else's agent, and does that help or crowd out the task?
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-13 for the two context tests, 2026-11-20 for the earlier survey.
 
 ## What it is
 
@@ -50,6 +50,12 @@ The protocol layer now has mechanisms that a surface owner can use directly.
 - **What "context rot" explains.** It is real on controlled tasks, but in catalogue studies selection errors outweigh length effects. Treat it as one cause among several.
 
 None of the preprints above tests a production tool surface directly.
+
+## Two ways to test a context failure
+
+Keep the answer and documents fixed, move the relevant passage between the beginning, middle and end, then check extraction. [Lost in the Middle](https://arxiv.org/abs/2307.03172) studies this type of position effect in retrieval and question answering (study).
+
+For a separate test, keep the input order fixed, change the tool contract and compare an agent carrying old notes with a fresh session. [Experience Rot](https://arxiv.org/abs/2611.20922) studies silent tool changes (preprint). If only the old session fails, inspect stored examples, summaries and skills for obsolete instructions before adding more documents.
 
 ## Practical checklist
 

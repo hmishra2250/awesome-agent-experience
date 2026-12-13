@@ -2,7 +2,7 @@
 
 **In one line:** agents finding, choosing and paying for things on a person's behalf, where the hard design problems are what the person actually authorised, what the merchant can prove afterwards, and what happens when a payment half-succeeds.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-11-20. Practical guide links added 2026-12-13.
 
 ## What it is
 
@@ -70,6 +70,7 @@ Some vendor practice has nonetheless converged:
 
 ## Related pages
 
+- [List products for shopping agents](../guides/product-discovery.md)
 - [Agent payment protocols](../standards/agent-payment-protocols.md)
 - [Agent identity and authorization](agent-identity-and-authorization.md)
 - [Human approval and control](human-approval-and-control.md)

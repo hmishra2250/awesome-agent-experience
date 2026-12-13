@@ -2,7 +2,7 @@
 
 In one line: a self-paced course in ten modules, from what agent experience (AX) is to running it as an ongoing practice, with readings, an exercise and a self-check in each module.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-11-20. Practical guide links added 2026-12-13.
 
 ## How to use this course
 
@@ -18,6 +18,8 @@ Each module has:
 Most modules take an evening or two (a suggestion, not a measured figure). You can take them in order, or jump to the module that matches your role after Module 1. If you only have an afternoon, do the audit in [Getting started](getting-started.md) instead.
 
 A note on evidence: much of the reading is recent preprints from single teams. Treat their findings as hypotheses to test on your own product, not as settled practice. Each module points out where sources disagree.
+
+For a hands-on project, [build the catalogue CLI](guides/ship-an-agent-cli.md), [add a skill](guides/distribute-a-skill.md) and [measure when the agent uses it](guides/measure-agent-choice.md). The exercises share one local dataset. No public listing is needed.
 
 ## Module 1. Foundations: what AX is and is not
 
