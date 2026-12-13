@@ -2,7 +2,7 @@
 
 **In one line:** serving a clean Markdown version of a page to agents, either on the same URL when the request asks for `text/markdown` or at a linked twin URL, so an agent spends its context on the content rather than on markup.
 
-**Last reviewed:** 2026-11-20
+**Last reviewed:** 2026-12-14
 
 ## What it is
 
@@ -21,11 +21,12 @@ The payoff depends on the HTML being right first. A Markdown twin generated from
 
 ## Current state
 
-As of 2026-11-20:
+As of 2026-12-14 for the vendor documentation below; the Checkly client test is a dated February 2026 snapshot:
 
 - **Steward.** No single steward. The mechanism is ordinary HTTP (IETF standards). The path-twin convention comes from the llms.txt proposal. Vendors document implementations.
-- **Edge conversion.** Cloudflare's [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) (documentation modified 9 November 2026) converts HTML to Markdown at the edge when a request asks for `text/markdown`, on supported plans. It sets `Vary: Accept`, keeps security and caching headers, removes `ETag` and `Last-Modified` because conditional requests cannot be honoured for converted bodies, adds YAML front matter from meta tags, preserves JSON-LD as a fenced block, and adds a permissive `Content-Signal` header when the origin sets none (vendor documentation).
+- **Edge conversion.** Cloudflare's [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) (documentation modified 25 November 2026) converts HTML to Markdown at the edge when a request asks for `text/markdown`, on Pro, Business and Enterprise plans and for SSL for SaaS customers, up to 6 MiB of decompressed HTML. It sets `Vary: Accept`, keeps security and caching headers, removes `ETag` and `Last-Modified` because conditional requests cannot be honoured for converted bodies, adds YAML front matter from meta tags, preserves JSON-LD as a fenced block, and adds a permissive `Content-Signal` header when the origin sets none (vendor documentation). The documentation now also describes dashboard analytics, sampled logs and a playground that compares Markdown with HTML, a GraphQL dataset (`markdownForAgentsAdaptiveGroups`) that reports full, partial and failed conversions, a conversion span in Cloudflare Traces, and search discovery metadata in the front matter when Search for Agents is also enabled. Its own analytics note that a "full" conversion does not mean lossless HTML preservation.
 - **Framework guidance.** Vercel's [Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents) (v1.0, August 2026, with Ora) recommends correct `Content-Type`, `Vary: Accept`, a fallback to HTML, and advertising a Markdown mirror with a `Link` header (vendor material).
+- **Documentation platforms.** Mintlify reported on 13 November 2026 that it serves Markdown at a page's regular URL to more AI agents (it names Codex CLI, NotebookLM, Kimi, Grok, Qwen and Warp) and adds a `Link` header with the page's `.md` URL to HTML responses ([Mintlify changelog](https://mintlify.com/docs/changelog), vendor material). The entry does not say whether it selects agents by `Accept` header or by user agent.
 - **Clients.** In February 2026 Checkly tested seven coding agents' fetch tools and found that three (Claude Code, Cursor and OpenCode) sent `Accept: text/markdown` ([The Current State of Content Negotiation for AI Agents](https://www.checklyhq.com/blog/state-of-ai-agent-content-negotation/), vendor material). Client behaviour changes with releases, so this is a dated snapshot.
 - **Adoption.** No independent, dated measurement of server support across a defined population was verified for this page.
 
@@ -69,6 +70,7 @@ As of 2026-11-20:
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) and [RFC 7763: The text/markdown Media Type](https://www.rfc-editor.org/rfc/rfc7763.html) (standards)
 - [llms.txt proposal](https://llmstxt.org/) (proposal, Markdown twin and link relation guidance)
 - [Cloudflare Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) and [Vercel: Make your site readable by AI agents](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents) (vendor documentation)
+- [Mintlify changelog](https://mintlify.com/docs/changelog) (vendor material)
 - [Checkly: The Current State of Content Negotiation for AI Agents](https://www.checklyhq.com/blog/state-of-ai-agent-content-negotation/) (vendor material)
 - [AX is the New AEO](https://arxiv.org/abs/2609.34951) and [Designing Agent-Ready Websites for AI Web Agents](https://arxiv.org/abs/2607.12056) (preprints)
 - The curated list section [Discovery and agent-readable web](../../../README.md#discovery-and-agent-readable-web)

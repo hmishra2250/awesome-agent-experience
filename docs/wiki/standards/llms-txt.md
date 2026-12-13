@@ -2,22 +2,23 @@
 
 **In one line:** a community proposal for a short Markdown index, placed at a site root or under a path, that points agents to the pages that matter and to clean Markdown versions of them; useful as a map for agents on documentation sites, and not a search ranking lever.
 
-**Last reviewed:** 2026-11-20
+**Last reviewed:** 2026-12-14
 
 ## What it is
 
-[The /llms.txt file](https://llmstxt.org/) was proposed by Jeremy Howard in September 2024 and revised as v2 in August 2026 ([changes page](https://llmstxt.org/changes.html)). It is maintained as an informal proposal open for community input, not as a standards-track document.
+[The /llms.txt file](https://llmstxt.org/) was proposed by Jeremy Howard in September 2024, revised as v2 in August 2026 and as v2.1 in November 2026 ([changes page](https://llmstxt.org/changes.html)). It is maintained as an informal proposal open for community input, not as a standards-track document.
 
 The format is Markdown with a fixed order (specification):
 
 - an H1 with the project or site name, which is the only required part;
 - a blockquote summary;
-- optional free text without headings;
-- H2 sections containing lists of links, each a Markdown link optionally followed by a colon and a note.
+- optionally, a standalone `Base URL:` line (added in v2.1) that sets the base for relative links; without it, relative links resolve against the URL the file was fetched from;
+- optional details: paragraphs, lists, code blocks or, since v2.1, H3 and deeper subheadings (H1 and H2 stay reserved);
+- H2 sections, each optionally opening with a brief summary paragraph (added in v2.1), then a list of links, each a Markdown link (relative or absolute since v2.1) optionally followed by a colon and a note.
 
-By convention a section called "Optional" holds links an agent can skip. In v2 this is only a convention; it no longer carries the special meaning it had for v1 context-expansion tools.
+Earlier versions described a section called "Optional" for links an agent can skip. v2 kept it only as a convention without special meaning, and v2.1 drops the convention from the specification and its examples, so treat it as superseded (specification).
 
-Version 2 adds three things that matter in practice:
+Version 2 added three things that still matter in practice:
 
 - **Path scoping.** A file can sit at any path and covers the pages beneath it; where several apply, the most specific wins. This lets authors who control only a path, such as a project site on a shared host, take part. The proposal explains that this is why it does not use `/.well-known/`.
 - **Markdown twins.** Pages agents may need should have a Markdown version at the same URL with `.md` appended or replacing the extension.
@@ -31,9 +32,9 @@ An agent fetching an HTML page pays for navigation, scripts and layout before it
 
 ## Current state
 
-As of 2026-11-20, checked against the live proposal and the sources below:
+As of 2026-12-14 for the proposal and reference repository; the platform and measurement items below were checked on 2026-11-20 against the sources cited:
 
-- **Steward and status.** Maintained by its author at llmstxt.org, with a [reference repository](https://github.com/AnswerDotAI/llms-txt). Latest revision: v2 (August 2026). No standards body has adopted it.
+- **Steward and status.** Maintained by its author at llmstxt.org, with a [reference repository](https://github.com/AnswerDotAI/llms-txt). Latest revision: v2.1 (November 2026), as of 2026-12-14. The reference repository added v2.1 support for the `Base URL` line and relative links on 28 November 2026 and removed the `llms_txt2ctx` tool; its latest Python package release is still 0.0.7 (24 September 2026). No standards body has adopted it.
 - **Platform support.** Documentation platforms and site builders generate files automatically, and Chrome's [Lighthouse agentic browsing audit](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring) checks for one. Google Search's [guide to generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says that for Google Search you can ignore AI text files such as llms.txt (vendor material).
 - **Publication.** Ahrefs found an llms.txt on 28 per cent of 137,210 domains using its analytics product, which it describes as an upper bound because its customers skew technical ([Ahrefs](https://ahrefs.com/blog/llmstxt-study), vendor study). An independent HTTP Archive analysis found a valid file on about 5 per cent of popular origins in June 2026, with platform defaults (Shopify in particular) driving much of the growth ([caseyrb.com](https://caseyrb.com/blog/state-of-llms-txt-adoption/)). The populations differ, so the figures are not comparable.
 - **Reading.** In May 2026 data, 97 per cent of the files Ahrefs observed received no requests at all, and no AI bot requested llms.txt from sites that did not have one. Among AI tools that did fetch files, GPTBot led and Claude-Code came second (vendor study).
@@ -53,11 +54,11 @@ As of 2026-11-20, checked against the live proposal and the sources below:
 
 - *Whether llms.txt changes task outcomes.* The evidence measures publication and fetches. No independent intervention study across many real sites isolates llms.txt and measures agent task success.
 - *Value outside documentation.* The proposal suggests uses for businesses, personal sites and schools; current fetch evidence is concentrated on developer documentation and coding agents.
-- *The index versus the full dump.* Some sites publish `llms-full.txt` with all content concatenated. The v2 proposal no longer describes context expansion, and a very large file works against the aim of a small index (opinion).
+- *The index versus the full dump.* Some sites publish `llms-full.txt` with all content concatenated. The proposal no longer describes context expansion (since v2), and a very large file works against the aim of a small index (opinion). Mintlify, for example, now starts any generated `llms-full.txt` larger than 100 KB with a note pointing to `llms.txt` ([Mintlify changelog, 20 November 2026](https://mintlify.com/docs/changelog), vendor material).
 
 ## Practical checklist
 
-1. Write the file by hand, or edit the generated one: H1, one-sentence summary, then H2 sections of links with a short note on each.
+1. Write the file by hand, or edit the generated one: H1, one-sentence summary, then H2 sections of links with a short note on each. If you use relative links (v2.1), add a `Base URL:` line or check that they resolve from the file's own URL.
 2. Link only to pages you control, and point to Markdown versions where they exist.
 3. Serve each linked Markdown twin with a `text/markdown` content type and keep it in step with the HTML.
 4. Add `rel="alternate" type="text/markdown"` and `rel="describedby"` links, in HTML or a `Link:` header.
@@ -79,7 +80,7 @@ As of 2026-11-20, checked against the live proposal and the sources below:
 
 ## Sources and further reading
 
-- [The /llms.txt file, v2](https://llmstxt.org/) and [Changes](https://llmstxt.org/changes.html) (proposal)
+- [The /llms.txt file, v2.1](https://llmstxt.org/) and [Changes](https://llmstxt.org/changes.html) (proposal)
 - [llms-txt reference repository](https://github.com/AnswerDotAI/llms-txt)
 - [A Content Analysis of llms.txt Files from the July 2026 Crawl Archive](https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive) (measurement study)
 - [We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read](https://ahrefs.com/blog/llmstxt-study) (vendor study)
