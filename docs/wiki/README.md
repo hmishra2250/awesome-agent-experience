@@ -2,7 +2,7 @@
 
 In one line: a set of plain, sourced explainer pages for people who want to understand and practise agent experience (AX), built on top of the [Awesome Agent Experience](../../README.md) curated list.
 
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-14
 
 ## What this wiki is
 
@@ -57,6 +57,16 @@ Two rules keep the two in step:
 | [List products for shopping agents](guides/product-discovery.md) | Register merchant channels and keep feeds, structured data and the live offer in sync. |
 | [Test WhatsApp handoffs](guides/whatsapp-handoffs.md) | Check eligibility, rehearse escalation with invited testers and verify who owns the conversation. |
 | [Measure agent choice](guides/measure-agent-choice.md) | Compare unprompted selection with successful use, including failure cases and a sample scorecard. |
+
+### Reference guides
+
+| Guide | What it covers |
+| --- | --- |
+| [Best practices checklist](guides/best-practices-checklist.md) | Checks for every surface an agent touches, from the website to AI search, each labelled by the strength of its evidence. |
+| [Design, build and secure an MCP server](guides/design-an-mcp-server.md) | Tool design, schemas, errors, transports, authorisation, security, testing, telemetry and versioning before you publish. |
+| [Design a CLI that agents can drive](guides/cli-design-reference.md) | Non-interactive operation, JSON output, exit codes, authentication without a browser, consent and the CLI or MCP trade-off. |
+| [Distribution channels](guides/distribution-channels.md) | Registries, client directories, plugin and skill marketplaces, package ecosystems and cloud marketplaces, with each entry route and review. |
+| [AI crawlers and answer engines](guides/ai-crawlers-and-answer-engines.md) | Crawler and fetcher names, publisher controls, what each engine says about inclusion and what research says predicts a citation. |
 
 ### Concepts
 
@@ -119,7 +129,7 @@ Contributions are welcome, including corrections and removals. A shorter accurat
 
 Practical guides in `guides/` follow a worked task. Include prerequisites, evidence for each step, a way to check the result and a failure case. Identify illustrative data and distinguish local tests from publishing or changing a live service.
 
-Aim for 600 to 1,400 words. The top-level pages (this one, Getting started, the Learning path, the Glossary and the Standards tracker) may use their own shape.
+Aim for 600 to 1,400 words. Reference guides in the same folder map one whole surface instead of one task: they follow the concept page shape, end with a checklist, link to the matching worked guide rather than repeat its steps, and may run longer. The top-level pages (this one, Getting started, the Learning path, the Glossary and the Standards tracker) may use their own shape.
 
 **Sources.**
 

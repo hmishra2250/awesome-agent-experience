@@ -100,4 +100,4 @@ Keep a small evaluation set tied to your product. Record discovery, successful i
 
 Common mistakes include publishing placeholders, treating registry acceptance as a completed installation test, changing a hosted tool before client compatibility is checked, and using promotional descriptions that obscure the operation. Keep release notes and support instructions next to the installation path.
 
-Continue with [MCP](../standards/mcp.md), [tool design](../concepts/tool-design.md), [agent identity and authorisation](../concepts/agent-identity-and-authorization.md) and [evaluating agent experience](../concepts/evaluating-agent-experience.md).
+Continue with [MCP](../standards/mcp.md), [tool design](../concepts/tool-design.md), [agent identity and authorisation](../concepts/agent-identity-and-authorization.md) and [evaluating agent experience](../concepts/evaluating-agent-experience.md). For tool design, security, testing and versioning before you publish, see [Design, build and secure an MCP server](design-an-mcp-server.md).

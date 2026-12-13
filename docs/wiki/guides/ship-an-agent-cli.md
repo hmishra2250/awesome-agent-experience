@@ -197,3 +197,4 @@ Package availability gives readers an installation route. Product docs and a tes
 - [Tool design](../concepts/tool-design.md)
 - [Evaluating agent experience](../concepts/evaluating-agent-experience.md)
 - [Agent Skills](../standards/agent-skills.md)
+- [Design a CLI that agents can drive: a reference](cli-design-reference.md): design principles, vendor evidence, the CLI or MCP trade-off and a checklist behind this tutorial

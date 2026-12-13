@@ -159,3 +159,4 @@ Release changes with a changelog and a tested update route. Preserve a way to id
 - [Documentation for agents](../concepts/documentation-for-agents.md)
 - [Tool selection at scale](../concepts/tool-selection-at-scale.md)
 - [Evaluating agent experience](../concepts/evaluating-agent-experience.md)
+- [Distribution channels for agent-facing products](distribution-channels.md): a reference map of registries, directories, marketplaces and skill catalogues, with their operators, submission routes and review criteria

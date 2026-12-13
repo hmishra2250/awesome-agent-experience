@@ -78,3 +78,4 @@ No checked source supplies a method for guaranteeing first place across search a
 - [Agent-ready websites](../concepts/agent-ready-websites.md)
 - [Content signals and AI preferences](../standards/content-signals-and-ai-preferences.md)
 - [llms.txt](../standards/llms-txt.md)
+- [AI crawlers and answer engines: a reference for publishers](ai-crawlers-and-answer-engines.md): crawler and fetcher names per operator, how to allow or block each, official engine guidance, citation research and myths
