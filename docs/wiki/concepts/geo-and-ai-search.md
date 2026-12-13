@@ -2,7 +2,7 @@
 
 **In one line:** Generative engine optimisation (GEO) asks whether AI answer engines retrieve and cite your content; agent experience asks whether an agent can complete a job once it reaches you, and the two overlap only at the reading step.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-11-20. Practical guide links added 2026-12-13.
 
 ## What it is
 
@@ -75,6 +75,7 @@ As of 2026-11-20 the research has moved from pooled correlations towards causal 
 
 ## Related pages
 
+- [Improve search and AI visibility](../guides/search-and-ai-visibility.md)
 - [Agent experience](agent-experience.md)
 - [Agent-ready websites](agent-ready-websites.md)
 - [Readiness scoring](readiness-scoring.md)

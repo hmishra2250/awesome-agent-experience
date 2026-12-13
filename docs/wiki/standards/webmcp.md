@@ -2,7 +2,7 @@
 
 **In one line:** a proposed browser API through which a web page registers named, schema-described tools that an agent in the browser can discover and call, so the agent no longer has to guess what a button or form does.
 
-**Last reviewed:** 2026-11-20
+**Last reviewed:** 2026-12-13 (draft, charter and browser documentation)
 
 ## What it is
 
@@ -25,9 +25,9 @@ It also gives a page a way to say which actions are consequential, which is the 
 
 ## Current state
 
-As of 2026-11-20, checked against the live pages:
+As of 2026-12-13 for the draft, charter and browser documentation. The storefront and tooling examples were checked on 2026-11-20.
 
-- **Steward and status.** The specification is a [Draft Community Group Report dated 19 November 2026](https://webmachinelearning.github.io/webmcp/), published by the W3C Web Machine Learning Community Group with editors from Microsoft and Google. It states that it is not a W3C Standard and not on the W3C Standards Track. A Web Platform Tests suite is linked from the specification.
+- **Steward and status.** The specification is a [Draft Community Group Report dated 10 December 2026](https://webmachinelearning.github.io/webmcp/), published by the W3C Web Machine Learning Community Group with editors from Microsoft and Google. It states that it is not a W3C Standard and not on the W3C Standards Track. A Web Platform Tests suite is linked from the specification.
 - **Path to a Working Group.** A [draft Agentic Web Working Group charter](https://w3c.github.io/charter-drafts/2026/agenticweb-wg.html) names WebMCP as the initial input to a normative deliverable called Site Capabilities for Agents, covering imperative and declarative descriptions. The charter is a draft with no start date, and it lists crawler controls, bot detection and cryptographic authentication as out of scope.
 - **Browser support.** Chrome documents an origin trial starting in Chrome 149 and a local testing flag ([WebMCP overview](https://developer.chrome.com/docs/ai/webmcp), last updated 7 October 2026). Chrome also publishes [best practices](https://developer.chrome.com/docs/ai/webmcp/best-practices) (last updated 30 October 2026), a [tool-building framework](https://developer.chrome.com/docs/ai/webmcp/build-tools) and [security guidance](https://developer.chrome.com/docs/ai/webmcp/secure-tools).
 - **Clients.** OpenAI documents [site tools](https://learn.chatgpt.com/docs/webmcp) as its WebMCP implementation in the ChatGPT desktop app's built-in browser for ChatGPT Work and Codex. It says each invocation receives a safety review and that tool definitions and results are treated as untrusted content.

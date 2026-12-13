@@ -2,7 +2,7 @@
 
 **In one line:** Agents will fail, retry and pass work on, so a surface is agent-ready when a failure tells the agent its next move, a retry cannot cause the same effect twice, and a handoff carries the job as well as the artefact.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-13 for HTTP drafts and the delayed write test, 2026-11-20 for the remaining standards.
 
 ## What it is
 
@@ -16,10 +16,10 @@ A person who sees a timeout can look at the screen and decide. An agent sees onl
 
 ## Current state
 
-As of 2026-11-20:
+As of 2026-12-13 for the HTTP drafts and 2026-11-20 otherwise:
 
-- **Retry safety.** [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) is an httpapi working group Internet-Draft at revision 08 (22 October 2026), not yet an RFC. It asks resources to answer a completed retry consistently with the original, to return `409` while the original is still in flight, `422` when a key is reused with a different payload, and `400` with [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) problem details when a required key is missing (specification, draft). [Stripe's idempotent requests](https://docs.stripe.com/api/idempotent_requests) show a production version of the same idea (vendor material).
-- **Structured errors.** RFC 9457 Problem Details is a stable standard. The [RateLimit header fields](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) are still a draft (revision 11, expiring 24 November 2026).
+- **Retry safety.** [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) is an httpapi working group Internet-Draft at revision 09 (21 November 2026), not yet an RFC. It asks resources to answer a completed retry consistently with the original, to return `409` while the original is still in flight, `422` when a key is reused with a different payload, and `400` with [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) problem details when a required key is missing (specification, draft). [Stripe's idempotent requests](https://docs.stripe.com/api/idempotent_requests) show a production version of the same idea (vendor material).
+- **Structured errors.** RFC 9457 Problem Details is a stable standard. The [RateLimit header fields](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) are still a draft (revision 12, 20 November 2026).
 - **MCP.** The [tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) separates protocol errors from tool execution errors (`isError: true`) and says clients should pass execution errors to the model so it can correct itself. Stateful tools should return handles, state their lifetime in the description and fail with a clear expiry error (specification). Long-running work is covered by the Tasks extension, which is at Beta stage ([extensions overview](https://modelcontextprotocol.io/docs/extensions/overview)).
 - **Post-execution recovery.** Research runtimes propose undo and damage confinement for actions already taken ([GoEX, arXiv 2404.06921](https://arxiv.org/abs/2404.06921)), and BackBench tests whether agents can steer back from a harmful state in line with what people prefer ([arXiv 2604.18847](https://arxiv.org/abs/2604.18847)).
 
@@ -46,6 +46,10 @@ Disputed or open:
 - Whether error-text and delivery effects hold across models and products beyond the authors' environments.
 - How much of a conversation a receiver should inherit. The evidence argues against both raw history and bare summaries, but does not settle a format.
 - Whether signed or structured handoffs are worth their utility cost without an adversary; one study found losses for some models.
+
+## A retry test for delayed writes
+
+In a disposable account, delay the first write, retry with the same key, then issue a different update after the retry returns. Let the delayed request finish and inspect the final record and event history. Check whether the second update survived and how many side effects occurred. [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) discusses late requests and changed intent (AWS engineering guidance). [Checking Retry Transparency](https://arxiv.org/abs/2611.23307) examines the related problem of writes that can still interfere after a successful retry (study, preprint).
 
 ## Practical checklist
 
@@ -77,6 +81,7 @@ Disputed or open:
 
 ## Related pages
 
+- [Test WhatsApp handoffs](../guides/whatsapp-handoffs.md)
 - [Tool design](tool-design.md)
 - [CLI and API design for agents](cli-and-api-design-for-agents.md)
 - [Context engineering](context-engineering.md)

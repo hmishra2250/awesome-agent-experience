@@ -2,7 +2,7 @@
 
 **In one line:** the machine-checkable contracts underneath most agent tools: OpenAPI describes HTTP operations, JSON Schema describes the shape of inputs and outputs, and Arazzo describes multi-step workflows with their success and failure paths.
 
-**Last reviewed:** 2026-11-20
+**Last reviewed:** 2026-12-13 for HTTP drafts, 2026-11-20 for the remaining standards.
 
 ## What it is
 
@@ -21,11 +21,11 @@ Arazzo matters for a different reason: agents often fail on sequence and recover
 
 ## Current state
 
-As of 2026-11-20, checked against the specification sites:
+As of 2026-12-13 for the HTTP drafts and 2026-11-20 otherwise, checked against the specification sites:
 
 - **Steward.** The OpenAPI Initiative, a Linux Foundation project, publishes OpenAPI, Arazzo and Overlay at [spec.openapis.org](https://spec.openapis.org/). JSON Schema is published by the JSON Schema organisation.
 - **Latest versions.** OpenAPI 3.2.1 (10 September 2026) is the latest published version, a patch release on 3.2.0 (19 September 2025); 3.1.x remains common in tooling. Arazzo 1.1.0 is dated 17 May 2026. Overlay 1.2.0 is dated 22 September 2026. The [JSON Schema specification page](https://json-schema.org/specification) names 2020-12 as the current version.
-- **Neighbouring standards.** [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) is the stable format for structured HTTP errors. The [Idempotency-Key header](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) (revision 08, 22 October 2026) and [RateLimit header fields](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) (revision 11, expiring 24 November 2026) are still Internet-Drafts. [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727.html) lets a site publish a catalogue of its API descriptions.
+- **Neighbouring standards.** [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) is the stable format for structured HTTP errors. The [Idempotency-Key header](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) (revision 09, 21 November 2026) and [RateLimit header fields](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) (revision 12, 20 November 2026) are still Internet-Drafts. [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727.html) lets a site publish a catalogue of its API descriptions.
 - **Adoption evidence.** On the seven sites in Vercel and Ora's runs that shipped an `openapi.json`, agents fetched it in 21 per cent of runs ([Vercel guide](https://vercel.com/kb/guide/make-your-site-readable-by-ai-agents), vendor study). That measures retrieval, not task success. A study of 116 official MCP servers found 88.6 per cent fully or partially backed by REST APIs and 92 per cent implementing tools as bare API wrappers ([From REST to MCP](https://arxiv.org/abs/2507.16044), preprint).
 
 ## What the evidence supports and what is disputed

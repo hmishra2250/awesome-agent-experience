@@ -2,7 +2,7 @@
 
 **In one line:** to find out whether agents can really complete tasks through your product, run real tasks several times, grade the end state rather than the agent's own report, and record everything about the setup that could move the score.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-11-20. Practical guide links added 2026-12-13.
 
 ## What it is
 
@@ -74,6 +74,7 @@ As of 2026-11-20 the literature has moved from "which model scores highest" to "
 
 ## Related pages
 
+- [Measure agent choice](../guides/measure-agent-choice.md)
 - [Readiness scoring](readiness-scoring.md)
 - [Agent analytics and observability](agent-analytics-and-observability.md)
 - [Recovery and handoffs](recovery-and-handoffs.md)

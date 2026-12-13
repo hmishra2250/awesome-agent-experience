@@ -2,7 +2,7 @@
 
 **In one line:** An agent-ready website is one an agent can reach, read, act on and verify without guessing: real content in the HTML, a sound accessibility tree, stable controls, honest discovery files and a deliberate access policy.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-13 for the W3C draft references, 2026-11-20 for the remaining sources.
 
 ## What it is
 
@@ -13,7 +13,7 @@ It helps to think of a site in five layers, in rough order of how much evidence 
 1. **The page itself.** Server-rendered content, real links and buttons, labelled fields, honest headings, and the facts a decision needs (price, eligibility, what happens next) stated in text.
 2. **Stability.** Controls that do not move between the moment an agent locates them and the moment it acts. Lighthouse's [agentic browsing audits](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring) include Cumulative Layout Shift for this reason.
 3. **Delivery.** Content negotiation (an `Accept: text/markdown` request answered with Markdown) or path-based Markdown twins. See [Markdown content negotiation](../standards/markdown-content-negotiation.md).
-4. **Discovery files.** [llms.txt](../standards/llms-txt.md), [RFC 9727 api-catalog](https://www.rfc-editor.org/info/rfc9727), MCP server cards, [ARD](../standards/agentic-resource-discovery.md) and similar. Each describes what exists; none grants access.
+4. **Discovery files.** [llms.txt](../standards/llms-txt.md), [RFC 9727 api-catalog](https://www.rfc-editor.org/rfc/rfc9727.html), MCP server cards, [ARD](../standards/agentic-resource-discovery.md) and similar. Each describes what exists; none grants access.
 5. **Access policy and identity.** robots.txt rules, [content signals and AI preferences](../standards/content-signals-and-ai-preferences.md), bot-management rules, and verification of signed agents through [Web Bot Auth](../standards/web-bot-auth.md).
 
 Declared actions through [WebMCP](../standards/webmcp.md) sit across layers 1 and 4: the page describes its own tools so an agent does not have to infer them from layout.
@@ -24,13 +24,13 @@ A page that looks clear to a person can be close to empty for an agent. If the a
 
 ## Current state
 
-As of 2026-11-20:
+As of 2026-12-13 for WebMCP and W3C drafts, 2026-11-20 otherwise.
 
-- **WebMCP** is a W3C Community Group draft ([Draft Community Group Report dated 19 November 2026](https://webmachinelearning.github.io/webmcp/)), not on the W3C Standards Track. Chrome documents [best practices](https://developer.chrome.com/docs/ai/webmcp/best-practices) for building tools.
-- **W3C** has a [draft Agentic Web Working Group charter](https://w3c.github.io/charter-drafts/2026/agenticweb-wg.html) covering site capabilities, agent identity and delegation, and measurement of agent interactions. It lists crawler controls and bot detection as out of scope. The TAG published its finding as a Draft Finding on 27 October 2026.
+- **WebMCP** is a W3C Community Group draft ([Draft Community Group Report dated 10 December 2026](https://webmachinelearning.github.io/webmcp/)), not on the W3C Standards Track. Chrome documents [best practices](https://developer.chrome.com/docs/ai/webmcp/best-practices) for building tools.
+- **W3C** has a [draft Agentic Web Working Group charter](https://w3c.github.io/charter-drafts/2026/agenticweb-wg.html) covering site capabilities, agent identity and delegation, and measurement of agent interactions. It lists crawler controls and bot detection as out of scope. The TAG updated its [Draft Finding on agentic browsing](https://w3ctag.github.io/agentic-browsing-finding/) on 30 November 2026.
 - **AI usage preferences** at the IETF are working-group drafts: [draft-ietf-aipref-vocab-08](https://datatracker.ietf.org/doc/draft-ietf-aipref-vocab/) (14 September 2026), which states its contents do not reflect working group consensus, and [draft-ietf-aipref-attach-05](https://datatracker.ietf.org/doc/draft-ietf-aipref-attach/) (19 August 2026), which would update RFC 9309 if approved. The [Content Signals Policy](https://contentsignals.org/) is a deployed vendor convention.
 - **Web Bot Auth** has an adopted working-group draft, [draft-ietf-webbotauth-httpsig-protocol](https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/) (revision 01, 29 October 2026). Google's [Allow Google-Agent traffic](https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent) page says Google is experimenting with signing Google-Agent requests this way, alongside user-agent and IP-range verification.
-- **api-catalog** is a Proposed Standard ([RFC 9727](https://www.rfc-editor.org/info/rfc9727)). llms.txt remains a [proposal](https://llmstxt.org/).
+- **api-catalog** is a Proposed Standard ([RFC 9727](https://www.rfc-editor.org/rfc/rfc9727.html)). llms.txt remains a [proposal](https://llmstxt.org/).
 
 ## What the evidence supports and what is disputed
 

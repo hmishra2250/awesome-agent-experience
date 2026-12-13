@@ -2,7 +2,7 @@
 
 **In one line:** Agents already drive command-line tools and HTTP APIs, so those surfaces need to run without a human at the keyboard, speak structured output, fail with errors an agent can act on, and make retries safe.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-13 for CLI examples and HTTP drafts, 2026-11-20 for the remaining standards.
 
 ## What it is
 
@@ -12,20 +12,20 @@ The recurring concerns are non-interactive operation (every prompt has a flag, a
 
 ## Why it matters for agents
 
-A person can recover from an interactive picker, a spinner or a vague error. An agent often cannot. Mistral describes a terminal picker that showed an agent raw ANSI escape codes and locked it out of a command entirely until a flag was added ([Spaces](https://mistral.ai/news/spaces), vendor material). The same pattern appears at the API layer: when an error tells an agent to run a terminal command it does not have, or a prose-only constraint returns an empty success, the agent proceeds on a false picture ([arXiv 2609.35381](https://arxiv.org/abs/2609.35381); [SilentProbe](https://arxiv.org/abs/2609.00035)).
+A person can recover from an interactive picker, a spinner or a vague error. An agent often cannot. A command that waits for a selection can exhaust the entire task budget when standard input is closed. Try the [worked CLI example](../guides/ship-an-agent-cli.md) with input redirected from an empty stream. The same pattern appears at the API layer: when an error tells an agent to run a terminal command it does not have, or a prose-only constraint returns an empty success, the agent proceeds on a false picture ([arXiv 2609.35381](https://arxiv.org/abs/2609.35381); [SilentProbe](https://arxiv.org/abs/2609.00035)).
 
 Retries are the sharpest case. Agents retry when a write times out, and without a contract that makes the retry safe, the second attempt may charge, post or deploy twice.
 
 ## Current state
 
-**Vendor practice (vendor material).** Retrofitting existing CLIs is common. Mistral treats "every prompt as a flag in disguise", uses `-y` as a contract that nothing will block on standard input and that the command will fail loudly if it cannot proceed, returns plugin registries as JSON, and generates a `context.json` and an `AGENTS.md` on `init` ([Spaces](https://mistral.ai/news/spaces)). Nx describes structured output, idempotent commands and informative errors as goals ([Nx](https://nx.dev/blog/making-nx-agent-ready)). The [AXI](https://github.com/kunchenguid/axi) repository proposes ten CLI principles, including definitive empty states and next-step hints. A case study describes non-interactive defaults when an agent is detected ([How Vercel ships for agents](https://2027.dev/blog/how-vercel-ships-for-agents)). Pinecone and Stainless treat errors as guidance and machine-readable descriptions as part of the contract ([Pinecone](https://www.pinecone.io/blog/designing-agent-friendly-apis/); [Stainless](https://www.stainless.com/blog/steps-toward-great-agent-experience-every-api-provider-can-take-today/)).
+**Vendor practice (vendor material).** Retrofitting existing CLIs is common. GitHub CLI lets callers [disable prompts](https://cli.github.com/manual/gh_help_environment) with `GH_PROMPT_DISABLED` and [select JSON fields](https://cli.github.com/manual/gh_help_formatting) on supported commands. Nx describes structured output, idempotent commands and informative errors as goals ([Nx](https://nx.dev/blog/making-nx-agent-ready)). The [AXI](https://github.com/kunchenguid/axi) repository proposes ten CLI principles, including definitive empty states and next-step hints. A case study describes non-interactive defaults when an agent is detected ([How Vercel ships for agents](https://2027.dev/blog/how-vercel-ships-for-agents)). Pinecone and Stainless treat errors as guidance and machine-readable descriptions as part of the contract ([Pinecone](https://www.pinecone.io/blog/designing-agent-friendly-apis/); [Stainless](https://www.stainless.com/blog/steps-toward-great-agent-experience-every-api-provider-can-take-today/)).
 
-**HTTP standards (specification).** As of 2026-11-20:
+**HTTP standards (specification).** As of 2026-12-13 for the HTTP drafts and 2026-11-20 otherwise:
 
 - [RFC 9457 Problem Details for HTTP APIs](https://www.rfc-editor.org/rfc/rfc9457.html) (July 2023, obsoletes RFC 7807) is a published standard for machine-readable error bodies.
-- [RateLimit header fields](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) is an httpapi working group Internet-Draft at revision 11 (23 May 2026), due to expire on 24 November 2026 unless revised. It is not an RFC.
-- [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) is an active httpapi working group Internet-Draft at revision 08 (22 October 2026). It is not an RFC.
-- [OpenAPI 3.2.0](https://spec.openapis.org/oas/v3.2.0.html) describes operations, and [Arazzo 1.1.0](https://spec.openapis.org/arazzo/v1.1.0.html) describes multi-step workflows with success criteria and failure actions.
+- [RateLimit header fields](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/) is an httpapi working group Internet-Draft at revision 12 (20 November 2026).
+- [The Idempotency-Key HTTP Header Field](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) is an active httpapi working group Internet-Draft at revision 09 (21 November 2026). It is not an RFC.
+- [OpenAPI 3.2.1](https://spec.openapis.org/oas/v3.2.1.html) describes operations, and [Arazzo 1.1.0](https://spec.openapis.org/arazzo/v1.1.0.html) describes multi-step workflows with success criteria and failure actions.
 
 Stripe's [idempotent requests](https://docs.stripe.com/api/idempotent_requests) documentation is a widely copied concrete contract: client-generated keys up to 255 characters, saved results replayed for retries, a parameter comparison that rejects reuse with different input, and pruning of v1 keys after at least 24 hours (vendor material).
 
@@ -72,7 +72,7 @@ Stripe's [idempotent requests](https://docs.stripe.com/api/idempotent_requests) 
 ## Sources and further reading
 
 - Curated list: [Tool design guides](../../../README.md#tool-design-guides), [Protocols and machine-readable surfaces](../../../README.md#protocols-and-machine-readable-surfaces) and [Human control, approval and recovery](../../../README.md#human-control-approval-and-recovery).
-- Start with [Spaces](https://mistral.ai/news/spaces) (vendor material), [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) (specification) and [Where Does Exactly-Once Live?](https://arxiv.org/abs/2609.29095) (study, preprint).
+- Start with [Command Line Interface Guidelines](https://clig.dev/) (practitioner guidance), [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) (specification) and [Where Does Exactly-Once Live?](https://arxiv.org/abs/2609.29095) (study, preprint).
 - Further reading (same maintainer): [How to expose a 3,000-operation API to agents](https://agentexperience.tech/insights/large-api-surfaces-for-agents/), [Design for recovery](https://agentexperience.tech/insights/design-for-recovery/) and [Retries are product history](https://agentexperience.tech/insights/retries-are-product-history/).
 
 ## Related pages

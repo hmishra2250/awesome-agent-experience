@@ -9,7 +9,7 @@ The public product is a selective annotated reading list, not a mirror of a scra
 3. Edit JSON, then run:
    ```sh
    node scripts/build-readme-sources.mjs
-   node --test test/readme-generator.test.mjs
+   node --test test/*.test.mjs
    node scripts/build-readme-sources.mjs --check
    node scripts/check-links.mjs
    ```
@@ -25,7 +25,7 @@ The public product is a selective annotated reading list, not a mirror of a scra
 
 ## Monthly — freshness and curation
 
-- Optionally run `node scripts/check-links.mjs --online`; investigate failures manually before removing a source. Temporary rate limits are not proof that a work disappeared.
+- Optionally run `node scripts/check-links.mjs --online`; investigate failures manually before removing a source. The checker retries a HEAD response of 403, 404, 405 or 500 with GET. Inspect the final page for soft errors and unrelated redirects. Temporary rate limits are not proof that a work disappeared.
 - Recheck version-sensitive protocol/SDK sources. Pin the appropriate version; distinguish a draft, release, mutable main branch and vendor implementation.
 - Confirm that each category still answers a reader's task; split a section only when its contents justify it. Section names and their reader-path order live in `requiredSections` in `scripts/check-links.mjs`; change the list and the dataset together.
 - Keep crowded categories capped: readiness instruments and GEO papers are held to a small set of representatives, chosen for documented method and distinct measurement objects.
@@ -54,6 +54,7 @@ Expand only when a reviewed source answers a missing reader question. There is n
 
 ## Wiki
 
+- When a distribution channel or search report changes, recheck its [practical guide](wiki/README.md#practical-guides) against the current vendor documentation. Test local examples with synthetic data and keep live publication separate.
 - Monthly: recheck the [standards tracker](wiki/standards-tracker.md) and the standard pages whose specifications moved, and update their "As of" dates.
 - Quarterly: reread each concept page against the list; remove claims whose sources were withdrawn or superseded, and add the strongest new entries to its sources section.
 - A wiki page explains; it does not certify. When a page and a list annotation disagree, fix the annotation first, then the page.

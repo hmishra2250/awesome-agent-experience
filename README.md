@@ -8,6 +8,20 @@ This list is intentionally narrow. It is about **software agent experience**: we
 
 The field framing includes the independent opinion essay [Introducing AX: Why Agent Experience Matters](https://biilmann.blog/articles/introducing-ax/). This repository is maintained by the same author as the [Open Agent-Readiness Rubric](https://agentexperience.tech/insights/agent-readiness-rubric/) (v0.3 draft, with a [JSON version](https://agentexperience.tech/agent-readiness-rubric.json)), and the same site publishes an [AX evidence register](https://agentexperience.tech/evidence/) of public findings (with a [JSON download](https://agentexperience.tech/evidence.json)) and the [ax-check rules](https://agentexperience.tech/checks/) behind that rubric; those links are provided as same-maintainer context, not as neutral endorsement.
 
+## Practical guides
+
+Choose a task below or [jump to the annotated sources](#contents). The CLI, skill and measurement guides share a small catalogue example you can run locally.
+
+| Guide | What you will do |
+| --- | --- |
+| [Ship a CLI](docs/wiki/guides/ship-an-agent-cli.md) | Build a local tool, check JSON and exit codes, install the tarball and choose a release channel. |
+| [Distribute a skill](docs/wiki/guides/distribute-a-skill.md) | Package a workflow for Codex, Claude Code and Copilot. Test explicit invocation and automatic selection. |
+| [Publish an MCP server](docs/wiki/guides/publish-an-mcp-server.md) | Verify a namespace, publish metadata, test the endpoint and prepare separate client directory submissions. |
+| [Improve search and AI visibility](docs/wiki/guides/search-and-ai-visibility.md) | Diagnose crawl and index issues, inspect publisher controls and compare citations, clicks and outcomes. |
+| [List products for shopping agents](docs/wiki/guides/product-discovery.md) | Register merchant channels and keep feeds, structured data and the live offer in sync. |
+| [Test WhatsApp handoffs](docs/wiki/guides/whatsapp-handoffs.md) | Check eligibility, rehearse escalation with invited testers and verify who owns the conversation. |
+| [Measure agent choice](docs/wiki/guides/measure-agent-choice.md) | Compare unprompted selection with successful use, including failure cases and a sample scorecard. |
+
 ## Scope criteria
 
 A source belongs here when it helps answer at least one of these questions:
@@ -22,9 +36,9 @@ A source does **not** belong here if it is only a launch announcement, generic A
 
 ## How to read this list
 
-Sections follow a reader's path: what AX is, how agents find and read a surface, how they call tools, how context is managed and handed over, which protocols carry identity, payments and approval, how to secure, observe and evaluate the result, and where neighbouring catalogues take over. Each entry shows its source type and publication year (omitted when the source states none), a reason it matters, and a limitation. The limitation is part of the entry: read it before citing the source as evidence.
+Sections follow a reader's path: what AX is, how agents find and read a surface, how they call tools, how publishers distribute those tools, how context is managed and handed over, which protocols carry identity, payments and approval, how to secure, observe and evaluate the result, and where neighbouring catalogues take over. Each entry shows its source type and publication year (omitted when the source states none), a reason it matters, and a limitation. The limitation is part of the entry: read it before citing the source as evidence.
 
-Vendor guides and scanners are included when they carry concrete, checkable guidance, and are labelled as vendor material in their limitations. Readiness scanners are listed as instruments, not as proof: none of those listed here has published evidence that a higher score predicts agent task success. GEO and AI search research is kept in its own adjacent section because it studies how answer engines cite content, which overlaps with, but is not the same as, whether an agent can complete a task.
+Vendor guides and scanners are included when they carry concrete, checkable guidance, and are labelled as vendor material in their limitations. Readiness scanners are listed as instruments, not as proof: none of those listed here has published evidence that a higher score predicts agent task success. [Search visibility and publisher controls](#search-visibility-and-publisher-controls) covers provider documentation for indexing, crawler access and reporting. GEO and AI search research is kept in its own adjacent section because it studies how answer engines cite content, which overlaps with, but is not the same as, whether an agent can complete a task.
 
 ## Start here
 

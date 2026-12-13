@@ -2,7 +2,7 @@
 
 **In one line:** an open format for packaging task instructions, scripts and reference files in a folder built around a `SKILL.md` file, which an agent loads only when its short description matches the task.
 
-**Last reviewed:** 2026-11-20
+**Last reviewed:** 2026-11-20. Practical guide links added 2026-12-13.
 
 ## What it is
 
@@ -82,6 +82,7 @@ As of 2026-11-20, checked against the live specification and project pages:
 
 ## Related pages
 
+- [Distribute a skill](../guides/distribute-a-skill.md)
 - [AGENTS.md](agents-md.md)
 - [Model Context Protocol](mcp.md)
 - [Documentation for agents](../concepts/documentation-for-agents.md)
