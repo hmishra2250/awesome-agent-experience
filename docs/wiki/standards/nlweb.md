@@ -2,7 +2,7 @@
 
 **In one line:** an open project, started at Microsoft, that gives a website a natural-language query endpoint built on its own structured data, answering people through `/ask` and agents through an MCP endpoint at `/mcp`.
 
-**Last reviewed:** 2026-11-20
+**Last reviewed:** 2026-12-14
 
 ## What it is
 
@@ -21,11 +21,11 @@ It also shows the trade-off clearly. A query endpoint returns what the site's re
 
 ## Current state
 
-As of 2026-11-20:
+As of 2026-12-14 (rechecked; no material change since 2026-11-20):
 
-- **Steward.** The project lives in the `nlweb-ai` GitHub organisation under an MIT licence. It is not a standards-body specification. The project site's specification page (nlweb.ai/spec), linked from the README, could not be reached when this page was reviewed.
-- **Activity.** The repository was created in April 2025. Its most recent commits on the main branch at review time were dependency updates from June 2026, and its release notes folder runs to July 2025. The repository has since been reorganised into modules (AskAgent, AgentFinder, DataFinder, ModelRouter and a scorer).
-- **Hosting.** Cloudflare documents an [NLWeb deployment through AI Search](https://developers.cloudflare.com/ai-search/how-to/nlweb/) that crawls a site and deploys a Worker exposing `/ask` and `/mcp`. It labels this a public preview for experimentation (vendor documentation, modified 10 July 2026).
+- **Steward.** The project lives in the `nlweb-ai` GitHub organisation under an MIT licence. It is not a standards-body specification. The project site's specification page (nlweb.ai/spec), linked from the README, still could not be used on 2026-12-14: the nlweb.ai TLS certificate did not match the host name, and the path returned 404 when fetched without certificate checks.
+- **Activity.** The repository was created in April 2025. Its most recent commits on the main branch are still dependency updates from 10 June 2026; later pushes (to August 2026) are automated dependency branches only. The repository has no GitHub releases, and its release notes folder runs to July 2025. The repository has since been reorganised into modules (AskAgent, AgentFinder, DataFinder, ModelRouter and a scorer).
+- **Hosting.** Cloudflare documents an [NLWeb deployment through AI Search](https://developers.cloudflare.com/ai-search/how-to/nlweb/) that crawls a site and deploys a Worker exposing `/ask` and `/mcp`. It still labels this a public preview for experimentation (vendor documentation, modified 10 July 2026, unchanged as of 2026-12-14).
 - **Adoption evidence.** Secondary articles name publisher deployments, but none was verified against a primary source for this page. No independent measurement of NLWeb deployment across the web was found.
 
 ## What the evidence supports and what is disputed

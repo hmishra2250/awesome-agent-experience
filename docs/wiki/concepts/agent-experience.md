@@ -2,7 +2,7 @@
 
 **In one line:** Agent experience is the quality of a product, its documentation, interfaces, tools and recovery paths as an AI agent meets them while doing work for a person.
 
-Last reviewed: 2026-11-20
+Last reviewed: 2026-12-14
 
 ## What it is
 
@@ -15,6 +15,8 @@ Later framings shift the emphasis rather than the core idea:
 - Sean Roberts' O'Reilly essay [Stop Getting Good at Protocols. Get Good at Agent Experience.](https://www.oreilly.com/radar/stop-getting-good-at-protocols-get-good-at-agent-experience/) (June 2026) argues that MCP, Skills, A2A and similar are implementations that change, while the discipline of observing agents, finding where they struggle and locking improvements into CI is the durable part (opinion).
 - Microsoft's [What is Agent Experience (AX)?](https://developer.microsoft.com/blog/what-is-agent-experience-ax/) (6 October 2026) splits measurement into propensity (does the agent choose your technology) and efficacy (does it use it correctly once chosen), each scored for quality and task cost, and says best-practice lists are hypotheses until measured (vendor material).
 - The W3C Strategy Team paper [W3C and the State of the Web in the AI Era](https://www.w3.org/2026/10/w3c-and-state-of-web-in-ai-era.html) (finalised 20 October 2026) proposes that an agent acting for a person is a user agent that owes that person loyalty, transparency and safety, and that consequential actions need real human consent. It is a discussion paper prepared for TPAC, not a consensus position.
+- Evil Martians' [3 rules for getting AI agents to find, use, and not exploit, your devtool](https://evilmartians.com/chronicles/3-rules-for-getting-ai-agents-to-find-use-and-not-exploit-your-devtool) (April 2026) treats discovery, autonomous onboarding and defence as one problem. It proposes an `actor_type` field (human, agent, unknown) in the auth system, trust tiers from anonymous to trusted with error bodies that vary by tier, and a test of whether an external agent can build a feature using only the docs and a prompt (opinion, from a consultancy that sells services to devtool companies).
+- Microsoft's account of [building the Microsoft Learn MCP Server](https://devblogs.microsoft.com/engineering-at-microsoft/how-we-built-the-microsoft-learn-mcp-server/) (February 2026) names one of its lessons "tool descriptions are your agent experience", and reports that renaming one parameter broke 2 to 5 per cent of requests until both names were accepted (vendor material, anecdotal figures).
 - Nielsen Norman Group's [AI Agents as Users](https://www.nngroup.com/articles/ai-agents-as-users/) (April 2026) gives the most neutral statement of the functional view, and also lists legitimate reasons a business may choose not to serve agents (opinion).
 
 ## Variants of the term
@@ -48,12 +50,16 @@ An agent has only what the surface states at the moment of choice. Products that
 
 ## Current state
 
-As of 2026-11-20 no standards body defines AX, and there is no certification. The framing literature is mostly practitioner essays, and a large share of the definitional pieces come from Netlify-affiliated authors. Microsoft developer relations has published a consolidated method, the [AX Practitioner Playbook](https://microsoft.github.io/agent-experience/playbook/), scoped to coding agents. Standards bodies are starting to frame adjacent questions: the W3C paper above, a [draft Agentic Web Working Group charter](https://w3c.github.io/charter-drafts/2026/agenticweb-wg.html), and the IETF work tracked in the [standards tracker](../standards-tracker.md). Academic framing remains thin; the main citable item is the position paper [From Human Interfaces to Agent Interfaces](https://arxiv.org/abs/2603.20300) (preprint, conceptual).
+As of 2026-12-14 no standards body defines AX, and there is no certification. The framing literature is mostly practitioner essays, and a large share of the definitional pieces come from Netlify-affiliated authors. Microsoft developer relations has published a consolidated method, the [AX Practitioner Playbook](https://microsoft.github.io/agent-experience/playbook/), scoped to coding agents. Standards bodies are starting to frame adjacent questions: the W3C paper above, a [draft Agentic Web Working Group charter](https://w3c.github.io/charter-drafts/2026/agenticweb-wg.html), and the IETF work tracked in the [standards tracker](../standards-tracker.md). Academic framing remains thin; the main citable items are position papers: [From Human Interfaces to Agent Interfaces](https://arxiv.org/abs/2603.20300) (preprint, conceptual) and [Towards an Agent-First Web](https://arxiv.org/abs/2606.19116), which sets out ten design principles across access, economics and content layers, including agent identification metadata in HTTP requests and metering by tokens rather than pageviews (preprint, opinion; none of its proposals is evaluated or taken up by a standards body).
+
+Requirement sets are appearing outside standards bodies. [AgentReady](https://agentready.org/) (version 2.0, October 2026, as of 2026-12-14) is an MIT-licensed set of requirements for whether agents can find, read and act on a site or product, with MUST, SHOULD and MAY levels it says are derived from measured agent behaviour and published traces (specification, written by ora.ai, which sells a readiness scanner, and Vercel). Postman's [AI-Ready API Score methodology](https://www.postman.com/ai/ai-ready-apis/methodology/) grades a company's whole API ecosystem (OpenAPI, docs, SDKs, CLI, MCP server, well-known files) with 25 static checks and published weights (vendor material). Neither has independent evidence that a higher grade predicts agent task success; see [readiness scoring](readiness-scoring.md).
 
 ## What the evidence supports and what is disputed
 
 - **Supported at interface level (study).** A controlled before-and-after study found an agent-ready version of one e-commerce prototype raised strict task success from about 49 to about 89 per cent across three models ([Designing Agent-Ready Websites](https://arxiv.org/abs/2607.12056), preprint, one site). Affora reports agent performance following preserved interaction meaning rather than visual style ([arXiv 2609.19125](https://arxiv.org/abs/2609.19125)).
 - **Supported, with caveats (vendor material).** Microsoft's small-sample evals (typically five runs per condition) report several intuitive changes as drag, for example a JSON argument mode for a CLI that raised cost and lowered correctness for one smaller model. Each result holds only for the agent profile measured.
+- **Accessible structure and agent usability are linked (study).** In [When AI Agents Fall Short](https://arxiv.org/abs/2612.07780), five computer-use agents ran 1,258 commands that blind screen-reader users issued across 12 desktop applications, and failures clustered around interface grounding, constraint tracking and knowing when to stop (symposium paper, eight participants, so the figures are indicative).
+- **Agents rarely escalate when blocked (study).** [AgentHeal](https://arxiv.org/abs/2610.39234) puts web agents in front of nine families of access barriers (dead links, deprecated APIs, authentication walls, rate limits, bot policies) and reports that success falls from 89.4 to 43.7 per cent, that agents rarely escalate to the user and that they violate access policies (preprint; barriers are simulated or replayed, not met in live traffic). This is the recovery and hand-back half of AX in measurable form.
 - **Observational (study, interested authors).** [AX is the New AEO](https://arxiv.org/abs/2609.34951) associates readable sites with answers built from the business's own pages across 37,927 agent journeys, but the readiness ranker it uses belongs to the authors.
 - **Disputed.** Whether checklist-style AX advice can be trusted without per-product evaluation; whether coding-agent findings transfer to browsing or commerce agents (Microsoft says it has not measured that); and whether the delegating person's experience belongs inside AX or beside it.
 
@@ -68,9 +74,11 @@ As of 2026-11-20 no standards body defines AX, and there is no certification. Th
 7. Check that the person can see what the agent did, approve consequential steps and undo where possible.
 8. Name an owner for each delegated workflow end to end.
 
+For a fuller list organised by surface, see the [best practices checklist](../guides/best-practices-checklist.md).
+
 ## Common mistakes
 
-- Treating AX as a protocol choice ("we shipped an MCP server") rather than a property of the whole job.
+- Treating AX as a protocol choice ("we shipped an MCP server") rather than a property of the whole job. If you do ship one, the [MCP server design guide](../guides/design-an-mcp-server.md) covers the rest of the job, from tool descriptions to distribution.
 - Treating a readiness score as an outcome (see [readiness scoring](readiness-scoring.md)).
 - Optimising for citation and calling it AX.
 - Bending accessibility semantics for agents in ways that harm people; the W3C paper warns against this.
@@ -83,6 +91,11 @@ As of 2026-11-20 no standards body defines AX, and there is no certification. Th
 - Microsoft, [What is Agent Experience (AX)?](https://developer.microsoft.com/blog/what-is-agent-experience-ax/) and [DevAX](https://microsoft.github.io/agent-experience/) (vendor material).
 - W3C Strategy Team, [W3C and the State of the Web in the AI Era](https://www.w3.org/2026/10/w3c-and-state-of-web-in-ai-era.html) (discussion paper).
 - NN/g, [AI Agents as Users](https://www.nngroup.com/articles/ai-agents-as-users/) (essay).
+- Evil Martians, [3 rules for getting AI agents to find, use, and not exploit, your devtool](https://evilmartians.com/chronicles/3-rules-for-getting-ai-agents-to-find-use-and-not-exploit-your-devtool) (essay, consultancy).
+- Microsoft, [How we built the Microsoft Learn MCP Server](https://devblogs.microsoft.com/engineering-at-microsoft/how-we-built-the-microsoft-learn-mcp-server/) (vendor material).
+- Bandara and others, [Towards an Agent-First Web](https://arxiv.org/abs/2606.19116) (position paper, preprint).
+- [AgentReady](https://agentready.org/) (requirement set by a readiness vendor and Vercel) and Postman's [AI-Ready API Score methodology](https://www.postman.com/ai/ai-ready-apis/methodology/) (vendor rubric).
+- [When AI Agents Fall Short](https://arxiv.org/abs/2612.07780) (study, symposium paper) and [AgentHeal](https://arxiv.org/abs/2610.39234) (benchmark, preprint).
 - Further reading (same maintainer): [What is agent experience?](https://agentexperience.tech/insights/what-is-agent-experience/), [Five meanings of agent experience](https://agentexperience.tech/insights/meanings-of-agent-experience/), [AX vs UX vs DX vs GEO](https://agentexperience.tech/insights/ax-vs-ux-dx-geo/).
 
 ## Related pages
@@ -93,3 +106,4 @@ As of 2026-11-20 no standards body defines AX, and there is no certification. Th
 - [Evaluating agent experience](evaluating-agent-experience.md)
 - [Human approval and control](human-approval-and-control.md)
 - [Recovery and handoffs](recovery-and-handoffs.md)
+- [Best practices checklist](../guides/best-practices-checklist.md)
