@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fetchOk } from './check-url.mjs';
 import { readFile } from 'node:fs/promises';
 import { render, replaceGenerated } from './build-readme-sources.mjs';
 
@@ -72,30 +73,6 @@ function assertHttpUrl(value, index) {
     }
   } catch {
     fail(`source ${index}: invalid URL: ${value}`);
-  }
-}
-
-async function fetchOk(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  try {
-    let response = await fetch(url, {
-      method: 'HEAD',
-      redirect: 'follow',
-      signal: controller.signal,
-      headers: { 'user-agent': 'awesome-agent-experience-link-check/1.0' }
-    });
-    if (response.status === 405 || response.status === 403) {
-      response = await fetch(url, {
-        method: 'GET',
-        redirect: 'follow',
-        signal: controller.signal,
-        headers: { 'user-agent': 'awesome-agent-experience-link-check/1.0' }
-      });
-    }
-    return { ok: response.ok, status: response.status };
-  } finally {
-    clearTimeout(timer);
   }
 }
 
