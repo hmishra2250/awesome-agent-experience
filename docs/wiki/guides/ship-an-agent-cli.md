@@ -1,14 +1,16 @@
 # Ship a CLI that agents can install and use
 
-An agent should be able to install a documented version, discover a command, retrieve a bounded result and recognise failure from the process status. This worked example builds a small local catalogue CLI, tests its packaged executable, then describes public distribution.
+**In one line:** build a small CLI that returns JSON on standard output, structured errors on standard error and an honest exit status, test the packed tarball as an agent would install it, then choose a reviewed release channel.
 
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-14
 
-The command names, records and output schema below are an original teaching example. They are a starting point for your own product contract. The existing [CLI and API concept page](../concepts/cli-and-api-design-for-agents.md) covers the research and tradeoffs.
+An agent should be able to install a documented version, discover a command, retrieve a bounded result and recognise failure from the process status. This worked example builds a small local catalogue CLI, tests its packaged executable, then describes public distribution. Prerequisites: Node.js 22 or newer, npm and a POSIX shell. Nothing in the first three sections publishes anything.
+
+The command names, records and output schema below are an original teaching example. They are a starting point for your own product contract. The existing [CLI and API concept page](../concepts/cli-and-api-design-for-agents.md) covers the research and trade-offs.
 
 ## Define the command contract
 
-Start with a real task, such as finding an entry and reading its details. Write the successful invocation and the failure response before adding flags. Following the [Command Line Interface Guidelines](https://clig.dev/) (practitioner guidance), reserve standard output for results, send diagnostics to standard error, provide help and return a non-zero status when the operation fails. Use the same behaviour when standard input is closed.
+Start with a real task, such as finding an entry and reading its details. Write the successful invocation and the failure response before adding flags. Following the [Command Line Interface Guidelines](https://clig.dev/) (practitioner guidance), send primary output to standard output, send log messages and errors to standard error, display help for `-h` and `--help`, and return zero on success and non-zero on failure. The same guidelines say to prompt only when standard input is an interactive terminal and always to accept the same input through flags or arguments.
 
 For this example, `list` returns ten entries by default, accepts limits from 1 to 100 and supplies a cursor when more results exist. `get` requires an exact identifier. Success returns one JSON object with `schemaVersion: 1`. Failure writes a JSON error to standard error and leaves standard output empty. Exit 2 means invalid input, 3 means a missing entry and 1 means an unexpected failure. These codes are this example's documented choices.
 
@@ -50,7 +52,7 @@ const help = `ax-catalogue 0.1.0
 Usage
   ax-catalogue list [--limit N] [--cursor N]
   ax-catalogue get ID
-  ax-catalogue --help
+  ax-catalogue --help (or -h)
   ax-catalogue --version
 Results are JSON on stdout. Errors are JSON on stderr.
 Exit codes are 0 success, 2 usage, 3 missing entry, 1 unexpected failure.
@@ -77,7 +79,7 @@ try {
     args = parseArgs({
       allowPositionals: true,
       options: {
-        help: { type: 'boolean' },
+        help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean' },
         limit: { type: 'string' },
         cursor: { type: 'string' }
@@ -128,7 +130,7 @@ For a changing remote dataset, use a server cursor bound to a consistent orderin
 
 ## Test the package an agent will install
 
-[`npm pack`](https://docs.npmjs.com/cli/v11/commands/npm-pack/) (vendor material) lets you inspect and build the actual installation tarball. Run these commands from the example project directory. They create a local test installation without publishing anything.
+[`npm pack`](https://docs.npmjs.com/cli/v11/commands/npm-pack/) (vendor material) lets you inspect and build the actual installation tarball. Run these commands from the example project directory. They create a local test installation without publishing anything. The npm page documents `--dry-run` and `--json` but not the structure of the JSON output; the `filename` field read below was observed with npm 11.17.0, so check it against your own npm version. The script stops at the first failed `test` or assertion, which is the failure case to look for: a non-zero exit, output on standard output for a missing entry, or an error type other than `not_found`.
 
 ```sh
 npm pack --dry-run --json
@@ -171,23 +173,23 @@ The example needs no credentials because it reads local public data. For a servi
 
 For writes, publish the retry contract, operation identifier and read-back command. A timeout may leave the outcome unknown. Use the service's supported idempotency contract and check state before retrying. A preview should identify the proposed change and target. If approval matters, enforce it in the service and bind it to the approved arguments. The [recovery guide](../concepts/recovery-and-handoffs.md) and [human control guide](../concepts/human-approval-and-control.md) explain these boundaries.
 
-Two official interfaces provide useful concrete patterns (vendor material). [GitHub CLI formatting](https://cli.github.com/manual/gh_help_formatting) lets callers choose JSON fields and filter them with `--jq`. Its [environment documentation](https://cli.github.com/manual/gh_help_environment) documents `GH_PROMPT_DISABLED` for unattended use. [Vercel's API command](https://vercel.com/docs/cli/api) offers explicit endpoints, JSON file input and pagination, while a bare invocation opens an interactive endpoint picker. Document that distinction in your own CLI examples.
+Two official interfaces provide useful concrete patterns (vendor material). [GitHub CLI formatting](https://cli.github.com/manual/gh_help_formatting) lets callers choose JSON fields and filter them with `--jq`. Its [environment documentation](https://cli.github.com/manual/gh_help_environment) documents `GH_PROMPT_DISABLED` for unattended use. [Vercel's API command](https://vercel.com/docs/cli/api) offers explicit endpoints, JSON file input with `--input` and pagination with `--paginate`, while a bare invocation opens an interactive endpoint picker. It asks for confirmation before every DELETE request and, when it cannot prompt, such as in CI, fails unless the caller passes an explicit skip flag. Document those distinctions in your own CLI examples.
 
 ## Publish and make installation discoverable
 
 Before public release, choose your real package name, repository URL, licence and support policy. Review the tarball file list for accidental credentials or internal files. Publish an installation command with a version, supported runtimes, output contract and a task example beside the package README and product documentation. Keep those examples tested against the shipped archive.
 
-As of 2026-12-13, [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) supports OIDC publication from supported hosted CI providers, with provider-specific restrictions (vendor material). Its documentation specifies npm 11.5.1 or later and Node 22.14.0 or later. Configure the exact repository and release workflow, permit the intended publishing action, and give the CI job `id-token: write`. Check the live documentation when configuring a release.
+As of 2026-12-14, [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) supports OIDC publication from GitHub Actions on GitHub-hosted runners, GitLab CI/CD on GitLab.com shared runners and CircleCI cloud; self-hosted runners are not supported (vendor material). It requires npm CLI 11.5.1 or later and Node 22.14.0 or later. Each trusted publisher names the exact repository or project and workflow. On GitHub Actions the job needs the `id-token: write` permission. Each publisher always allows `npm stage publish`, and direct `npm publish` is a separate permission you choose to grant or withhold.
 
-[npm staged publishing](https://docs.npmjs.com/staged-publishing/) requires npm 11.15.0 or later and Node 22.14.0 or later as of that date (vendor material). A release job can run the following after your own tests pass.
+As of 2026-12-14, [npm staged publishing](https://docs.npmjs.com/staged-publishing/) requires npm CLI 11.15.0 or later, Node 22.14.0 or later, publish access to the package and 2FA on the maintainer account (vendor material). A release job can run the following after your own tests pass.
 
 ```sh
-npm stage publish --access public
+npm stage publish
 ```
 
-This uploads an external release candidate. A maintainer reviews and approves it with 2FA before its contents become publicly installable. Staging a new package also creates a public placeholder. Configure stage-only permissions if that is your chosen release policy. Where direct publishing is enabled, [`npm publish --access public`](https://docs.npmjs.com/cli/v11/commands/npm-publish/) publishes immediately, and a published name/version pair cannot be reused. These are alternative release policies to choose explicitly.
+This submits the package to a staging area. A maintainer inspects it with `npm stage list`, `npm stage view` or `npm stage download`, then approves it with `npm stage approve`, which prompts for 2FA, before the version becomes publicly installable. Staging a package that does not yet exist publishes a public placeholder version, `0.0.0-stage`. The trusted publishing page suggests stage-only permissions so that every CI release goes through that review. Where direct publishing is permitted, [`npm publish --access public`](https://docs.npmjs.com/cli/v11/commands/npm-publish/) publishes immediately, and a published name and version combination can never be reused, even after `npm unpublish`. These are alternative release policies to choose explicitly.
 
-For Homebrew distribution, follow [Adding Software to Homebrew](https://docs.brew.sh/Adding-Software-to-Homebrew) (maintainer guidance). Its acceptance policies, immutable release source, checksum, formula test and audit requirements apply independently of npm publication. Describe your supported installation channels clearly and keep their versions aligned.
+For Homebrew distribution, follow [Adding Software to Homebrew](https://docs.brew.sh/Adding-Software-to-Homebrew) (maintainer guidance). It points to the acceptance policy, asks for an immutable release source, SHA-256 verification when the download URL is versioned and a meaningful test, and lists `brew audit --strict --new --online` for a new formula. These requirements apply independently of npm publication. Describe your supported installation channels clearly and keep their versions aligned.
 
 Package availability gives readers an installation route. Product docs and a tested, task-specific skill can then explain when to use the CLI and how to verify its result. Measure discovery, successful installation and verified task completion separately. Record agent version, command version, environment and failure transcripts before claiming an improvement.
 
