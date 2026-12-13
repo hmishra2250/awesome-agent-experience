@@ -7247,6 +7247,15 @@
     "limitations": "A vendor rubric worked back from APIs the vendor judged to integrate well, with weights of its own choosing, checks that credit Postman collections and the third-party Context7 index, and no published evidence that a higher grade predicts agent task success."
   },
   {
+    "title": "AgentReady.market scoring methodology",
+    "url": "https://www.agentready.market/methodology",
+    "sourceType": "tool",
+    "year": 2026,
+    "section": "Readiness instruments",
+    "whyItMatters": "Documents a 0 to 100 score for an online store's transaction path for shopping agents, not a website in general: access (robots.txt and firewall posture towards shopping agents), Product and Offer structured data, catalogue data, transaction rails such as a UCP endpoint and an A2A agent card, and checkout reachability, probed without placing an order. Scoring is deterministic and versioned (v2, dated 15 July 2026), every point traces to a named check, no model judges the score, and a store that blocks agents is capped at 25.",
+    "limitations": "Vendor material whose pillar weights are the vendor's own, and the vendor's own robustness check does not confirm its published relationship between score and agent attention (most agent requests followed a read of its score-ranked index), so there is no evidence that a higher score predicts agent task success."
+  },
+  {
     "title": "Search generative AI control (Google Search Console)",
     "url": "https://support.google.com/webmasters/answer/16908024?hl=en",
     "sourceType": "documentation",
