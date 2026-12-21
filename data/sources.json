@@ -817,6 +817,16 @@
     "subsection": "Product and API documentation"
   },
   {
+    "title": "Ace Data Cloud API keys and authentication",
+    "url": "https://docs.acedata.cloud/en/authentication",
+    "sourceType": "documentation",
+    "year": null,
+    "section": "Documentation for agents",
+    "subsection": "Product and API documentation",
+    "whyItMatters": "Shows a concrete way to document credential selection for an agent integration: a service-scoped application key with expiry and usage limits, a separate management token, and distinct errors for disabled access, depleted balance and rate limits.",
+    "limitations": "First-party documentation for one hosted platform. It describes the published credential and error contract without independently evaluating client handling or enforcement."
+  },
+  {
     "title": "AGENTS.md",
     "url": "https://agents.md/",
     "sourceType": "specification",
